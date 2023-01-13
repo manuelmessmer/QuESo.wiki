@@ -77,7 +77,7 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
 
 The potential reduction of GGQ rules with respect to classical Gauss rules are shown in <strong>Fig. 1</strong>. Note that the respective numbers only consider non-trimmed / full elements. The GGQ rules do not affect the number of quadrature points within trimmed elements. 
 <p align="center">
-<img src="https://github.com/manuelmessmer/TIBRA/blob/main/docs/reduction_integration_points.png">
+<img height="500" src="https://github.com/manuelmessmer/TIBRA/blob/main/docs/reduction_integration_points.png">
 <figcaption> <strong>Fig. 1</strong>: Reduction of integration points for a uniform cube.</figcaption>
 </p>
 
