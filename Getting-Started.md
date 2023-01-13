@@ -1,4 +1,4 @@
-**Welcome to the TIBRA wiki!**
+**Welcome to the TIBRA Wiki!**
 
 ## Installation (Linux)
 Required packages:
