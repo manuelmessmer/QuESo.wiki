@@ -74,7 +74,26 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
   * `GGQ_Optimal`: Optimal GGQ rule. This rule provides an exact integration. Same results as with `Gauss`, but with fewer integration points.
   * `GGQ_Reduced1`: 1st order reduced GGQ rule. This rule does not provide an (theoretically) exact/ optimal integration. However, for elliptic problems with sufficiently smooth data, `GGQ_Reduced1` is shown to maintain optimal convergence rates with a further reduction of integration points, see: https://doi.org/10.1016/j.cma.2016.10.049.
   * `GGQ_Reduced2`: 2nd order reduced GGQ rule. `GGQ_Reduced2` seems to provide promising results for linear static examples. However, rank insufficient and/or singular mass matrices were observed in some examples [1].
- 
+
+### How to retrieve the integration points in python:
+```python
+# Project imports
+from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
+
+def main():
+    pytibra = PyTIBRA("TIBRAParameters.json")
+    pytibra.Run()
+
+    points = pytibra.GetIntegrationPoints()
+    for point in points:
+        u = point[0] # x-coordinate in parametric space of the B-Spline volume
+        v = point[1] # y-coordinate in parametric space of the B-Spline volume
+        w = point[2] # z-coordinate in parametric space of the B-Spline volume
+        weight = point.GetWeight()
+
+if __name__ == "__main__":
+    main()
+``` 
 
 ## References
 - [1] Manuel Meßmer, Tobias Teschemacher, Lukas F. Leidinger, Roland Wüchner, Kai-Uwe Bletzinger, Efficient CAD-integrated isogeometric analysis of trimmed solids, Comput. Methods Appl. Mech. Engrg. 400 (2022) 115584, https://doi.org/10.1016/j.cma.2022.115584.
