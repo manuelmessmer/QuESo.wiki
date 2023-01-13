@@ -23,7 +23,7 @@ export LD_LIBRARY_PATH=/path/to/TIBRA/libs/
 
 ## How-To
 ### How to run TIBRA from python:
-TIBRA has an user-friendly python interface. The `TIBRA_main.py` to run a simulation contains the following few lines: 
+TIBRA has an user-friendly python interface. The `TIBRA_main.py` for running a simulation contains the following lines:
 ```python
 # Project imports
 from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
@@ -64,3 +64,19 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
 * `upper_bound`: Upper bound of embedded domain (B-Spline volume). 
 * `polynomial_order`: Polynomial order of embedded domain (B-Spline volume). Can be chosen differently in each spatial direction.  
 * `number_of_elements`: Number of elements / knot spans in each spatial direction.
+* `moment_fitting_residual`: TIBRA solves the moment fitting equation (MFE) for each trimmed element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  n<=(p+1)^3 points per trimmed element.
+* `min_number_boundary_triangles`: During the assembly of the MFE a reference solution is required, which is classically referred to as the constant terms of the moment fitting equation. TIBRA utilizes the divergence theorem to compute the constant terms for each trimmed domain [1]. This requires a closed surface parameterization of the trimmed domain. The refinement level of this surface mesh is defined by `min_number_boundary_triangles`.
+* `min_element_volume_ratio`: TIBRA computes the volume of each trimmed element with respect to the volume of the non-trimmed element. Only elements that exceed `min_number_boundary_triangles` are considered as active elements.
+* `integration_method`: Integration method for non-trimmed / full elements. TIBRA exploits the continuity properties of the B-Splines to reduce the number of required integration points. These are referred to as Generalized Gaussian quadrature (GGQ) rules. TIBRA uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options:
+  * `Gauss`: Classical Gauss rule (p+1)^3; points per element.
+  * `Gauss_Reduced1`: 1storder reduced Gauss rule; (p)^3 points per element.
+  * `Gauss_Reduced2`: 2nd order reduced Gauss rule; (p-1)^3 points per element. 
+  * `GGQ_Optimal`: Optimal GGQ rule. This rule provides an exact integration. Same results as with `Gauss`, but with fewer integration points.
+  * `GGQ_Reduced1`: 1st order reduced GGQ rule. 
+  * `GGQ_Reduced2`: 1st order reduced GGQ rule. 
+ 
+
+## References
+- [1] Manuel Meßmer, Tobias Teschemacher, Lukas F. Leidinger, Roland Wüchner, Kai-Uwe Bletzinger, Efficient CAD-integrated isogeometric analysis of trimmed solids, Comput. Methods Appl. Mech. Engrg. 400 (2022) 115584, https://doi.org/10.1016/j.cma.2022.115584.
+- [2] Manuel Meßmer, Lukas F. Leidiner, Stefan Hartmann, ..., Kai-Uwe Bletzinger, Isogeometric Analysis on Trimmed Solids: A B-Spline-Based Approach Focusing on Explicit Dynamics, 13th European LS-DYNA Conference, Ulm, Germany, 2021. [Meßmer et al. 2022](https://www.researchgate.net/publication/357053531_Isogeometric_Analysis_on_Trimmed_Solids_A_B-Spline-Based_Approach_Focusing_on_Explicit_Dynamics).
+- [3] Manuel Meßmer, TIBRA, https://github.com/manuelmessmer/TIBRA.
