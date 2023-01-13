@@ -131,6 +131,14 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+### How to run unit tests
+TIBRA has a C++ and a Python unit test suite.
+You can run the corresponding tests with the [run_tests](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests) driver file:
+```console
+./run_tests [option]
+```
+Available [options]: `all`, `py` or `cpp`.
+
 ## References
 - [1] Manuel Meßmer, Tobias Teschemacher, Lukas F. Leidinger, Roland Wüchner, Kai-Uwe Bletzinger, Efficient CAD-integrated isogeometric analysis of trimmed solids, Comput. Methods Appl. Mech. Engrg. 400 (2022) 115584, https://doi.org/10.1016/j.cma.2022.115584.
 - [2] Manuel Meßmer, Lukas F. Leidiner, Stefan Hartmann, ..., Kai-Uwe Bletzinger, Isogeometric Analysis on Trimmed Solids: A B-Spline-Based Approach Focusing on Explicit Dynamics, 13th European LS-DYNA Conference, Ulm, Germany, 2021. [Meßmer et al. 2022](https://www.researchgate.net/publication/357053531_Isogeometric_Analysis_on_Trimmed_Solids_A_B-Spline-Based_Approach_Focusing_on_Explicit_Dynamics).
