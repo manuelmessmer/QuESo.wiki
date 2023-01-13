@@ -94,7 +94,43 @@ def main():
 if __name__ == "__main__":
     main()
 ``` 
+### How to retrieve control points and knot vectors
+```python
+# Project imports
+from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
 
+def main():
+    pytibra = PyTIBRA("TIBRAParameters.json")
+    pytibra.Run()
+
+    volume = pytibra.GetBSplineVolume()
+
+    n_cps_u = volume.NumberControlPointsInU() # Control points in x-direction
+    n_cps_v = volume.NumberControlPointsInV() # Control points in y-direction
+    n_cps_w = volume.NumberControlPointsInW() # Control points in z-direction
+
+    # Get Control points in one consecutive list (first x-dir, then y-dir, then z-dir)
+    cps_list = volume.ControlPoints()
+    # The cps in cps_list can be accessed as following:
+    for cp in cps_list:
+        [x, y, z] = cp
+
+    # Control points in 3d matrix
+    cps_matrix = volume.ControlPointsMatrix()
+    # The cps in cps_matrix can be accessed as following:
+    for i_w in range(n_cps_w):
+        for i_v in range(n_cps_v):
+            for i_u in range(n_cps_u):
+                [x, y, z] = cps_matrix[i_u, i_v, i_w]
+
+    # Get knot vectors
+    knots_u = volume.KnotsU() # Knot vector in x-direction
+    knots_v = volume.KnotsV() # Knot vector in y-direction
+    knots_w = volume.KnotsW() # Knot vector in z-direction
+
+if __name__ == "__main__":
+    main()
+```
 ## References
 - [1] Manuel Meßmer, Tobias Teschemacher, Lukas F. Leidinger, Roland Wüchner, Kai-Uwe Bletzinger, Efficient CAD-integrated isogeometric analysis of trimmed solids, Comput. Methods Appl. Mech. Engrg. 400 (2022) 115584, https://doi.org/10.1016/j.cma.2022.115584.
 - [2] Manuel Meßmer, Lukas F. Leidiner, Stefan Hartmann, ..., Kai-Uwe Bletzinger, Isogeometric Analysis on Trimmed Solids: A B-Spline-Based Approach Focusing on Explicit Dynamics, 13th European LS-DYNA Conference, Ulm, Germany, 2021. [Meßmer et al. 2022](https://www.researchgate.net/publication/357053531_Isogeometric_Analysis_on_Trimmed_Solids_A_B-Spline-Based_Approach_Focusing_on_Explicit_Dynamics).
