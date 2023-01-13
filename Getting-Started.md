@@ -69,8 +69,8 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
 * `min_element_volume_ratio`: TIBRA computes the volume of each trimmed element with respect to the volume of the non-trimmed element. Only elements that exceed `min_number_boundary_triangles` are considered as active elements.
 * `integration_method`: Integration method for non-trimmed / full elements. TIBRA exploits the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. TIBRA uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options are:
   * `Gauss`: Classical Gauss rule; n=(p+1)^3 points per element.
-  * `Gauss_Reduced1`: 1st order reduced Gauss rule; n=(p)^3 points per element.
-  * `Gauss_Reduced2`: 2nd order reduced Gauss rule; n=(p-1)^3 points per element. 
+  * `Gauss_Reduced1`: 1st order reduced Gauss rule; n=(p)^3 points per element (No exact integration). 
+  * `Gauss_Reduced2`: 2nd order reduced Gauss rule; n=(p-1)^3 points per element (No exact integration). 
   * `GGQ_Optimal`: Optimal GGQ rule. This rule provides an exact integration (same accuracy as with `Gauss`), but with fewer integration points.
   * `GGQ_Reduced1`: 1st order reduced GGQ rule. This rule does not provide an (theoretically) exact/ optimal integration. However, for elliptic problems with sufficiently smooth data, `GGQ_Reduced1` is shown to maintain optimal convergence rates (This is not he case for `Gauss_Reduced1`) with a further reduction of integration points, see: https://doi.org/10.1016/j.cma.2016.10.049.
   * `GGQ_Reduced2`: 2nd order reduced GGQ rule. `GGQ_Reduced2` seems to provide promising results for linear static examples. However, rank insufficient and/or singular mass matrices were observed in some examples [1]. 
