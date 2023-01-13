@@ -75,6 +75,12 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
   * `GGQ_Reduced1`: 1st order reduced GGQ rule. This rule does not provide an (theoretically) exact/ optimal integration. However, for elliptic problems with sufficiently smooth data, `GGQ_Reduced1` is shown to maintain optimal convergence rates (This is not he case for `Gauss_Reduced1`) with a further reduction of integration points, see: https://doi.org/10.1016/j.cma.2016.10.049.
   * `GGQ_Reduced2`: 2nd order reduced GGQ rule. `GGQ_Reduced2` seems to provide promising results for linear static examples. However, rank insufficient and/or singular mass matrices were observed in some examples [1]. 
 
+The potential reduction of GGQ rules with respect to classical Gauss rules are shown in <strong>Fig. 1</strong>. Note that the respective numbers only consider non-trimmed / full elements. The GGQ rules do not affect the number of quadrature points within trimmed elements. 
+<p align="center">
+<img src="https://github.com/manuelmessmer/TIBRA/blob/main/docs/reduction_integration_points.png">
+<figcaption> <strong>Fig. 1</strong>: Reduction of integration points for a uniform cube.</figcaption>
+</p>
+
 ### How to retrieve the integration points in python:
 ```python
 # Project imports
