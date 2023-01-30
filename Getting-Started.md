@@ -82,6 +82,7 @@ The potential reduction of GGQ rules with respect to classical Gauss rules is sh
 </p>
 
 ### How to retrieve the integration points in python:
+Get integration points in one list:
 ```python
 # Project imports
 from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
@@ -96,6 +97,25 @@ def main():
         v = point[1] # y-coordinate in parametric space of the B-Spline volume
         w = point[2] # z-coordinate in parametric space of the B-Spline volume
         weight = point.GetWeight()
+
+if __name__ == "__main__":
+    main()
+``` 
+Get integration points per element:
+```python
+# Project imports
+from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
+
+def main():
+    pytibra = PyTIBRA("TIBRAParameters.json")
+    pytibra.Run()
+
+    elements = pytibra.GetElements()
+    for element in elements:
+        if element.IsTrimmed():
+            points_in_trimmed_element = element.GetIntegrationPoints()
+        else:
+            points_in_non_trimmed_element = element.GetIntegrationPoints()
 
 if __name__ == "__main__":
     main()
