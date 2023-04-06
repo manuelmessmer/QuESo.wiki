@@ -21,6 +21,8 @@ export PYTHONPATH=/path/to/TIBRA/
 export LD_LIBRARY_PATH=/path/to/TIBRA/libs/
 ```
 ## Installation (Windows)
+Use branch: Windows_Installation. Will con be available in main branch.
+
 Required packages:
 * [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install the Desktop development with C++ workload with the Visual Studio Installer to acquire all necessary depencencies to compile C++ projects.
 * [Download CMake](https://cmake.org/) <br> Once installing, please do not forget to mark the option: **Add CMake to the system PATH for all users**
