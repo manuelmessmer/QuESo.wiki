@@ -25,7 +25,7 @@ Required packages:
 * [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) Install the Desktop development with C++ workload with the Visual Studio Installer to acquire all necessary depencencies to compile C++ projects.
 * [Download CMake](https://cmake.org/) Once installing, please do not forget to mark the option: **Add CMake to the system PATH for all users**
 * [Download Python](https://www.python.org/downloads/) You will need at least Python 3.8 (recommended 3.8/3.9/3.10). **Do not use 3.11**.
-* [Download Boos](https://www.boost.org/users/download/)
+* [Download Boost](https://www.boost.org/users/download/) Extract boost, and note the path as it will be needed in the configure stage to set the environmental variable `BOOST_ROOT`.
       
 
 ## How-To
