@@ -44,7 +44,12 @@ and
 Required Python modules:
 ```console
 pip install numpy scipy
-```    
+```
+Installation ([configure.bat](https://github.com/manuelmessmer/TIBRA/tree/main/configure.bat)):
+```console
+configure.bat
+```        
+
 Set Paths:
 ```
 set PYTHONPATH=%PYTHONPATH%;C:/TIBRA
