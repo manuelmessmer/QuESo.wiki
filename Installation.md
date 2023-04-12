@@ -44,7 +44,7 @@ Installation ([configure.bat](https://github.com/manuelmessmer/TIBRA/tree/main/c
 configure.bat
 ```        
 
-Set Paths:
+Set paths:
 ```
 set PYTHONPATH=%PYTHONPATH%;C:/path/to/TIBRA
 set PATH=%PATH%;C:/path/to/TIBRA/libs
