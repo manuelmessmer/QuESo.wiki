@@ -55,7 +55,7 @@ Set Paths:
 set PYTHONPATH=%PYTHONPATH%;C:/path/to/TIBRA
 set PATH=%PATH%;C:/path/to/TIBRA/libs
 ```
-If you want to run the CPP tests, you also need to set the PATH to the compiled unit_test_framework.
+If you want to run the CPP tests, you also need to set the PATH to the compiled unit_test_framework:
 ```
 set PYTHONPATH=%PYTHONPATH%;C:/path/boost_1_81_0/boost_install/lib
 ```
