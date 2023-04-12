@@ -29,7 +29,7 @@ Required packages:
 * [Download Python](https://www.python.org/downloads/) <br> You will need at least Python 3.8 (recommended 3.8/3.9/3.10). **Do not use 3.11**.
 * [Download Boost](https://www.boost.org/users/download/) <br> Extract the zip folder on your machine. 
 
-Build unit_test_framework from Boost library:
+Build unit_test_framework from the Boost library:
 ```consloe
 cd \path\to\boost\
 ```
@@ -52,8 +52,12 @@ configure.bat
 
 Set Paths:
 ```
-set PYTHONPATH=%PYTHONPATH%;C:/TIBRA
-set PATH=%PATH%;C:/TIBRA/libs
+set PYTHONPATH=%PYTHONPATH%;C:/path/to/TIBRA
+set PATH=%PATH%;C:/path/to/TIBRA/libs
+```
+If you want to run the CPP tests, you also need to set the PATH to the compiled unit_test_framework.
+```
+set PYTHONPATH=%PYTHONPATH%;C:/path/boost_1_81_0/boost_install/lib
 ```
 ## How-To
 ### How to run TIBRA from python:
