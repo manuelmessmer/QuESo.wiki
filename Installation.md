@@ -20,8 +20,6 @@ export PYTHONPATH=/path/to/TIBRA/
 export LD_LIBRARY_PATH=/path/to/TIBRA/libs/
 ```
 ## Installation (Windows)
-Use branch: [windows_installation](https://github.com/manuelmessmer/TIBRA/tree/windows_installation). Will be available in main branch soon.
-
 Required packages:
 * [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install the Desktop development with C++ workload with the Visual Studio Installer to acquire all necessary depencencies to compile C++ projects.
 * [Download CMake](https://cmake.org/) <br> Once installing, please do not forget to mark the option: **Add CMake to the system PATH for all users**
@@ -29,7 +27,7 @@ Required packages:
 * [Download Boost](https://www.boost.org/users/download/) <br> Extract the zip folder on your machine. 
 
 Build unit_test_framework from the Boost library:
-```consloe
+```console
 cd \path\to\boost\
 ```
 Execute
