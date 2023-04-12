@@ -30,12 +30,9 @@ Build unit_test_framework from the Boost library:
 ```console
 cd \path\to\boost\
 ```
-Execute
+Execute:
 ```console
  bootstrap.bat
-```
-and
-```console
  b2 address-model=64 architecture=x86 --with-test link=shared --prefix=boost_install install
 ```
 Required Python modules:
