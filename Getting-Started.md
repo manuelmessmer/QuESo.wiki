@@ -137,12 +137,13 @@ if __name__ == "__main__":
 ```
 ### How to run unit tests
 TIBRA has a C++ and a Python unit test suite.
-You can run the corresponding tests with the [run_tests](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests) driver file.
-Linux:
+You can run the corresponding tests with the following driver files.
+
+Linux [run_tests](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests):
 ```console
 ./run_tests [option]
 ```
-Windows:
+Windows [run_tests.cmd](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests.cmd)::
 ```console
 run_tests.cmd [option]
 ```
