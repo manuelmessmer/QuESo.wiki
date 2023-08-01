@@ -21,8 +21,10 @@ The user can specify all available parameters in the `QuESoParameters.json` inpu
         "echo_level"      : 1
     },
     "mesh_settings"     : {
-        "lower_bound": [-1.5, -1.5, -1.0],
-        "upper_bound": [1.5, 1.5, 11.0],
+        "lower_bound_xyz": [-1.5, -1.5, -1.0],
+        "upper_bound_xyz": [1.5, 1.5, 11.0],
+        "lower_bound_uvw": [-1.5, -1.5, -1.0],
+        "upper_bound_uvw": [1.5, 1.5, 11.0],
         "polynomial_order" : [2, 2, 2],
         "number_of_elements" : [5,5,20]
     },
@@ -38,14 +40,16 @@ The user can specify all available parameters in the `QuESoParameters.json` inpu
 ```
 * `input_filename`: STL file containing the B-Rep model to be analyzed. An STL file can be easily exported from any CAD software.
 * `echo_level`: Console output level. The higher the `echo_level`, the more information is printed to your console.
-* `lower_bound`: Lower bound of embedded domain (B-Spline volume). 
-* `upper_bound`: Upper bound of embedded domain (B-Spline volume). 
-* `polynomial_order`: Polynomial order of embedded domain (B-Spline volume). Can be chosen differently in each spatial direction.  
+* `lower_bound_xyz`: Lower bound of background mesh. 
+* `upper_bound_xyz`: Upper bound of background mesh. 
+* `lower_bound_uvw`: Lower bound of parametric space. 
+* `upper_bound_uvw`: Upper bound of parametric space. 
+* `polynomial_order`: Polynomial order of embedded domain. Can be chosen differently in each spatial direction.  
 * `number_of_elements`: Number of elements / knot spans in each spatial direction.
 * `moment_fitting_residual`: QuESo solves the moment fitting equation (MFE) for each trimmed element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  n<=(p+1)^3 points per trimmed element.
 * `min_num_boundary_triangles`: During the assembly of the MFE a reference solution is required, which is classically referred to as the constant terms of the moment fitting equation. QuESo utilizes the divergence theorem to compute the constant terms for each trimmed domain [1]. This requires a closed surface parameterization of the trimmed domain. The refinement level of this surface mesh is defined by `min_num_boundary_triangles`.
 * `min_element_volume_ratio`: QuESo computes the volume of each trimmed element with respect to the volume of the non-trimmed element. Only elements that exceed `min_number_boundary_triangles` are considered as active elements.
-* `integration_method`: Integration method for non-trimmed / full elements. QuESo exploits the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. QuESo uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options are:
+* `integration_method`: Integration method for non-trimmed / full elements. QuESo can exploit the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. QuESo uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options are:
   * `Gauss`: Classical Gauss rule; n=(p+1)^3 points per element.
   * `Gauss_Reduced1`: 1st order reduced Gauss rule; n=(p)^3 points per element (No exact integration). 
   * `Gauss_Reduced2`: 2nd order reduced Gauss rule; n=(p-1)^3 points per element (No exact integration). 
@@ -71,9 +75,9 @@ def main():
 
     points = pyqueso.GetIntegrationPoints()
     for point in points:
-        u = point[0] # x-coordinate in parametric space of the B-Spline volume
-        v = point[1] # y-coordinate in parametric space of the B-Spline volume
-        w = point[2] # z-coordinate in parametric space of the B-Spline volume
+        u = point[0] # x-coordinate in parametric space of background element.
+        v = point[1] # y-coordinate in parametric space of background element.
+        w = point[2] # z-coordinate in parametric space of background element.
         weight = point.GetWeight()
 
 if __name__ == "__main__":
