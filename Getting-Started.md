@@ -13,7 +13,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-The user can specify all available parameters in the `QuESoParameters.json` input file:
+You can specify all available parameters in the `QuESoParameters.json` input file:
 ```json
 {
     "general_settings"   : {
