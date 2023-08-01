@@ -8,16 +8,16 @@ Required Python modules:
 ```console
 sudo pip3 install numpy scipy
 ```
-Installation ([configure.sh](https://github.com/manuelmessmer/TIBRA/tree/main/configure.sh)):
+Installation ([configure.sh](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)):
 ```console
 sh configure.sh
 ```
-To run TIBRA make sure LD_LIBRARY_PATH and PYTHONPATH are pointing to your TIBRA folder:
+To run QuESo make sure LD_LIBRARY_PATH and PYTHONPATH are pointing to your QuESo folder:
 ```console
-export PYTHONPATH=/path/to/TIBRA/
+export PYTHONPATH=/path/to/QuESo/
 ```
 ```console
-export LD_LIBRARY_PATH=/path/to/TIBRA/libs/
+export LD_LIBRARY_PATH=/path/to/QuESo/libs/
 ```
 ## Installation (Windows)
 Required packages:
@@ -39,15 +39,15 @@ Required Python modules:
 ```console
 pip install numpy scipy
 ```
-Installation ([configure.bat](https://github.com/manuelmessmer/TIBRA/tree/main/configure.bat)):
+Installation ([configure.bat](https://github.com/manuelmessmer/QuESo/tree/main/configure.bat)):
 ```console
 configure.bat
 ```        
 
 Set paths:
 ```
-set PYTHONPATH=%PYTHONPATH%;C:/path/to/TIBRA
-set PATH=%PATH%;C:/path/to/TIBRA/libs
+set PYTHONPATH=%PYTHONPATH%;C:/path/to/QuESo
+set PATH=%PATH%;C:/path/to/QuESo/libs
 ```
 If you want to run the CPP tests, you also need to set the PATH to the compiled unit_test_framework:
 ```
