@@ -21,6 +21,7 @@ The user can specify all available parameters in the `QuESoParameters.json` inpu
         "echo_level"      : 1
     },
     "mesh_settings"     : {
+        "b_spline_mesh" : true,
         "lower_bound_xyz": [-1.5, -1.5, -1.0],
         "upper_bound_xyz": [1.5, 1.5, 11.0],
         "lower_bound_uvw": [-1.5, -1.5, -1.0],
@@ -30,7 +31,6 @@ The user can specify all available parameters in the `QuESoParameters.json` inpu
     },
     "trimmed_quadrature_rule_settings"     : {
         "moment_fitting_residual" : 1.0e-8,
-        "min_num_boundary_triangles" : 500,
         "min_element_volume_ratio" : 1.0e-3
     },
     "non_trimmed_quadrature_rule_settings" : {
@@ -40,16 +40,19 @@ The user can specify all available parameters in the `QuESoParameters.json` inpu
 ```
 * `input_filename`: STL file containing the B-Rep model to be analyzed. An STL file can be easily exported from any CAD software.
 * `echo_level`: Console output level. The higher the `echo_level`, the more information is printed to your console.
+* `b_spline_mesh`: Flag to construct quadrature rules for standard finite element discretizations or B-Spline patches.
 * `lower_bound_xyz`: Lower bound of background mesh. 
 * `upper_bound_xyz`: Upper bound of background mesh. 
 * `lower_bound_uvw`: Lower bound of parametric space. 
 * `upper_bound_uvw`: Upper bound of parametric space. 
-* `polynomial_order`: Polynomial order of embedded domain. Can be chosen differently in each spatial direction.  
-* `number_of_elements`: Number of elements / knot spans in each spatial direction.
-* `moment_fitting_residual`: QuESo solves the moment fitting equation (MFE) for each trimmed element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  n<=(p+1)^3 points per trimmed element.
-* `min_num_boundary_triangles`: During the assembly of the MFE a reference solution is required, which is classically referred to as the constant terms of the moment fitting equation. QuESo utilizes the divergence theorem to compute the constant terms for each trimmed domain [1]. This requires a closed surface parameterization of the trimmed domain. The refinement level of this surface mesh is defined by `min_num_boundary_triangles`.
+
+   * If `b_spline_mesh: true`, `lower_bound_uvw` and `upper_bound_uvw` define the extreme points of the knot spans. It is recommended to set `lower_bound_uvw = lower_bound_xyz` and `upper_bound_uvw = upper_bound_xyz`. 
+   * If `b_spline_mesh: false`, `lower_bound_uvw` and `upper_bound_uvw` define the integration space of the hexahedral element, most likely `[[-1, -1, -1], [1, 1, 1]]`.
+* `polynomial_order`: Polynomial order of the basis functions. They can be chosen differently in each spatial direction.  
+* `number_of_elements`: Number of elements/knot spans in each spatial direction.
+* `moment_fitting_residual`: QuESo solves the moment fitting equation (MFE) for each trimmed element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  $n<=(p+1)^3$ points per trimmed element.
 * `min_element_volume_ratio`: QuESo computes the volume of each trimmed element with respect to the volume of the non-trimmed element. Only elements that exceed `min_number_boundary_triangles` are considered as active elements.
-* `integration_method`: Integration method for non-trimmed / full elements. QuESo can exploit the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. QuESo uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options are:
+* `integration_method`: Integration method for non-trimmed / full elements. QuESo can exploit the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. QuESo uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also, classical Gauss quadrature rules are supported. Note that GGQ rules may only be used for B-Spline background meshes. Available options are:
   * `Gauss`: Classical Gauss rule; n=(p+1)^3 points per element.
   * `Gauss_Reduced1`: 1st order reduced Gauss rule; n=(p)^3 points per element (No exact integration). 
   * `Gauss_Reduced2`: 2nd order reduced Gauss rule; n=(p-1)^3 points per element (No exact integration). 
