@@ -40,7 +40,7 @@ You can specify all available parameters in the `QuESoParameters.json` input fil
 ```
 * `input_filename`: STL file containing the B-Rep model to be analyzed. An STL file can be easily exported from any CAD software.
 * `echo_level`: Console output level. The higher the `echo_level`, the more information is printed to your console.
-* `b_spline_mesh`: Flag to construct quadrature rules for standard finite element discretizations or B-Spline patches.
+* `b_spline_mesh`: Flag to construct quadrature rules for standard hexahedral finite element discretizations or trivariate B-Spline patches.
 * `lower_bound_xyz`: Lower bound of background mesh. 
 * `upper_bound_xyz`: Upper bound of background mesh. 
 * `lower_bound_uvw`: Lower bound of parametric space. 
