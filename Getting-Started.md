@@ -1,19 +1,19 @@
 
 ## How-To
-### How to run TIBRA from python:
-TIBRA has an user-friendly python interface. The `TIBRA_main.py` for running a simulation contains the following lines:
+### How to run QuESo from python:
+QuESo has a user-friendly Python interface. The `QuESo_main.py` for running a simulation contains the following lines:
 ```python
 # Project imports
-from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
+from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pytibra = PyTIBRA("TIBRAParameters.json")
-    pytibra.Run()
+    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso.Run()
 
 if __name__ == "__main__":
     main()
 ```
-The user can specify all available parameters in the `TIBRAParameters.json` input file:
+The user can specify all available parameters in the `QuESoParameters.json` input file:
 ```json
 {
     "general_settings"   : {
@@ -42,10 +42,10 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
 * `upper_bound`: Upper bound of embedded domain (B-Spline volume). 
 * `polynomial_order`: Polynomial order of embedded domain (B-Spline volume). Can be chosen differently in each spatial direction.  
 * `number_of_elements`: Number of elements / knot spans in each spatial direction.
-* `moment_fitting_residual`: TIBRA solves the moment fitting equation (MFE) for each trimmed element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  n<=(p+1)^3 points per trimmed element.
-* `min_num_boundary_triangles`: During the assembly of the MFE a reference solution is required, which is classically referred to as the constant terms of the moment fitting equation. TIBRA utilizes the divergence theorem to compute the constant terms for each trimmed domain [1]. This requires a closed surface parameterization of the trimmed domain. The refinement level of this surface mesh is defined by `min_num_boundary_triangles`.
-* `min_element_volume_ratio`: TIBRA computes the volume of each trimmed element with respect to the volume of the non-trimmed element. Only elements that exceed `min_number_boundary_triangles` are considered as active elements.
-* `integration_method`: Integration method for non-trimmed / full elements. TIBRA exploits the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. TIBRA uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options are:
+* `moment_fitting_residual`: QuESo solves the moment fitting equation (MFE) for each trimmed element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  n<=(p+1)^3 points per trimmed element.
+* `min_num_boundary_triangles`: During the assembly of the MFE a reference solution is required, which is classically referred to as the constant terms of the moment fitting equation. QuESo utilizes the divergence theorem to compute the constant terms for each trimmed domain [1]. This requires a closed surface parameterization of the trimmed domain. The refinement level of this surface mesh is defined by `min_num_boundary_triangles`.
+* `min_element_volume_ratio`: QuESo computes the volume of each trimmed element with respect to the volume of the non-trimmed element. Only elements that exceed `min_number_boundary_triangles` are considered as active elements.
+* `integration_method`: Integration method for non-trimmed / full elements. QuESo exploits the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian quadrature (GGQ) rules. QuESo uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also classical Gauss quadrature rules are supported. Available options are:
   * `Gauss`: Classical Gauss rule; n=(p+1)^3 points per element.
   * `Gauss_Reduced1`: 1st order reduced Gauss rule; n=(p)^3 points per element (No exact integration). 
   * `Gauss_Reduced2`: 2nd order reduced Gauss rule; n=(p-1)^3 points per element (No exact integration). 
@@ -55,21 +55,21 @@ The user can specify all available parameters in the `TIBRAParameters.json` inpu
 
 The potential reduction of GGQ rules with respect to classical Gauss rules is shown in <strong>Fig. 1</strong>. Note that the respective numbers only take into account non-trimmed / full elements. The GGQ rules do not affect the number of quadrature points within trimmed elements. 
 <p align="center">
-<img height="500" src="https://github.com/manuelmessmer/TIBRA/blob/main/docs/reduction_integration_points.png">
+<img height="500" src="https://github.com/manuelmessmer/QuESo/blob/main/docs/reduction_integration_points.png">
 <figcaption> <strong>Fig. 1</strong>: Reduction of integration points for a cube with uniform knot vectors.</figcaption>
 </p>
 
-### How to retrieve the integration points in python:
+### How to retrieve the integration points in Python:
 Get integration points in one list:
 ```python
 # Project imports
-from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
+from QuESo_PythonApplication.PyQuESoimport PyQuESo
 
 def main():
-    pytibra = PyTIBRA("TIBRAParameters.json")
-    pytibra.Run()
+    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso.Run()
 
-    points = pytibra.GetIntegrationPoints()
+    points = pyqueso.GetIntegrationPoints()
     for point in points:
         u = point[0] # x-coordinate in parametric space of the B-Spline volume
         v = point[1] # y-coordinate in parametric space of the B-Spline volume
@@ -82,13 +82,13 @@ if __name__ == "__main__":
 Get integration points per element:
 ```python
 # Project imports
-from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
+from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pytibra = PyTIBRA("TIBRAParameters.json")
-    pytibra.Run()
+    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso.Run()
 
-    elements = pytibra.GetElements()
+    elements = pyqueso.GetElements()
     for element in elements:
         if element.IsTrimmed():
             points_in_trimmed_element = element.GetIntegrationPoints()
@@ -101,13 +101,13 @@ if __name__ == "__main__":
 ### How to retrieve control points and knot vectors
 ```python
 # Project imports
-from TIBRA_PythonApplication.PyTIBRA import PyTIBRA
+from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pytibra = PyTIBRA("TIBRAParameters.json")
-    pytibra.Run()
+    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso.Run()
 
-    volume = pytibra.GetBSplineVolume()
+    volume = pyqueso.GetBSplineVolume()
 
     n_cps_u = volume.NumberControlPointsInU() # Control points in x-direction
     n_cps_v = volume.NumberControlPointsInV() # Control points in y-direction
@@ -136,14 +136,14 @@ if __name__ == "__main__":
     main()
 ```
 ### How to run unit tests
-TIBRA has a C++ and a Python unit test suite.
+QuESo has a C++ and a Python unit test suite.
 You can run the corresponding tests with the following driver files.
 
-Linux ([run_tests](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests)):
+Linux ([run_tests](https://github.com/manuelmessmer/QuESo/blob/main/run_tests)):
 ```console
 ./run_tests [option]
 ```
-Windows ([run_tests.cmd](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests.cmd)):
+Windows ([run_tests.cmd](https://github.com/manuelmessmer/QuESo/blob/main/run_tests.cmd)):
 ```console
 run_tests.cmd [option]
 ```
@@ -151,12 +151,12 @@ Available [options]: `py` or `cpp`.
 
 There is also a large test using nearly 5000 STLs of the [Thingi10K database](https://ten-thousand-models.appspot.com/). To run the test, you must download the corresponding files first. 
 
-Linux ([run_tests](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests)):
+Linux ([run_tests](https://github.com/manuelmessmer/QuESo/blob/main/run_tests)):
 ```console
 ./run_tests thingi10k /path/to/downloaded/thingi10k/STLs
 ```
 
-Windows ([run_tests.cmd](https://github.com/manuelmessmer/TIBRA/blob/main/run_tests.cmd)):
+Windows ([run_tests.cmd](https://github.com/manuelmessmer/QuESo/blob/main/run_tests.cmd)):
 ```console
 run_tests.cmd thingi10k /path/to/downloaded/thingi10k/STLs
 ```
@@ -164,4 +164,4 @@ run_tests.cmd thingi10k /path/to/downloaded/thingi10k/STLs
 ## References
 - [1] Manuel Meßmer, Tobias Teschemacher, Lukas F. Leidinger, Roland Wüchner, Kai-Uwe Bletzinger, Efficient CAD-integrated isogeometric analysis of trimmed solids, Comput. Methods Appl. Mech. Engrg. 400 (2022) 115584, https://doi.org/10.1016/j.cma.2022.115584.
 - [2] Manuel Meßmer, Lukas F. Leidiner, Stefan Hartmann, ..., Kai-Uwe Bletzinger, Isogeometric Analysis on Trimmed Solids: A B-Spline-Based Approach Focusing on Explicit Dynamics, 13th European LS-DYNA Conference, Ulm, Germany, 2021. [Meßmer et al. 2022](https://www.researchgate.net/publication/357053531_Isogeometric_Analysis_on_Trimmed_Solids_A_B-Spline-Based_Approach_Focusing_on_Explicit_Dynamics).
-- [3] Manuel Meßmer, TIBRA, https://github.com/manuelmessmer/TIBRA.
+- [3] Manuel Meßmer, QuESo, https://github.com/manuelmessmer/QuESo.
