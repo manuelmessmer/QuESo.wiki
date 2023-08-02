@@ -2,8 +2,13 @@
 ## Installation (Linux)
 Required packages:
 ```console
-sudo apt-get install python3-dev gcc g++ cmake libboost-test-dev
+sudo apt-get install python3-dev gcc g++ cmake 
 ```
+The following dependency is only required for the cpp test suite ([QUESO_BUILD_TESTING=ON](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)). If cpp tests are not built, `libboost-test-dev` is not needed.
+```console
+sudo apt-get install libboost-test-dev
+```
+
 Required Python modules:
 ```console
 sudo pip3 install numpy scipy
@@ -21,20 +26,20 @@ export LD_LIBRARY_PATH=/path/to/QuESo/libs/
 ```
 ## Installation (Windows)
 Required packages:
-* [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install the Desktop development with C++ workload with the Visual Studio Installer to acquire all necessary depencencies to compile C++ projects.
+* [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install the Desktop development with C++ workload with the Visual Studio Installer to acquire all necessary dependencies to compile C++ projects.
 * [Download CMake](https://cmake.org/) <br> Once installing, please do not forget to mark the option: **Add CMake to the system PATH for all users**
 * [Download Python](https://www.python.org/downloads/) <br> You will need at least Python 3.8 (recommended 3.8/3.9/3.10). **Do not use 3.11**.
-* [Download Boost](https://www.boost.org/users/download/) <br> Extract the zip folder on your machine. 
+* [Download Boost](https://www.boost.org/users/download/) (Boost is only required for the cpp test suite ([QUESO_BUILD_TESTING=ON](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)). If cpp tests are not built, Boost is not needed.) <br> Extract the zip folder on your machine. 
 
-Build unit_test_framework from the Boost library:
-```console
-cd \path\to\boost\
-```
-Execute:
-```console
- bootstrap.bat
- b2 address-model=64 architecture=x86 --with-test link=shared --prefix=boost_install install
-```
+   Build unit_test_framework from the Boost library:
+   ```console
+   cd \path\to\boost\
+   ```
+   Execute:
+   ```console
+   bootstrap.bat
+   b2 address-model=64 architecture=x86 --with-test link=shared --prefix=boost_install install
+   ```
 Required Python modules:
 ```console
 pip install numpy scipy
