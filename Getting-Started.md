@@ -96,7 +96,9 @@ def main():
     pyqueso.Run()
 
     elements = pyqueso.GetElements()
-    for element in elements:
+    for element in elements: 
+        upper_bound_xyz = element.GetLowerBoundXYZ()
+        upper_bound_xyz = element.GetUpperBoundXYZ()
         if element.IsTrimmed():
             points_in_trimmed_element = element.GetIntegrationPoints()
         else:
