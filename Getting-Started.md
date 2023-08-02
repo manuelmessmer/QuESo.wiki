@@ -97,7 +97,7 @@ def main():
 
     elements = pyqueso.GetElements()
     for element in elements: 
-        upper_bound_xyz = element.GetLowerBoundXYZ()
+        lower_bound_xyz = element.GetLowerBoundXYZ()
         upper_bound_xyz = element.GetUpperBoundXYZ()
         if element.IsTrimmed():
             points_in_trimmed_element = element.GetIntegrationPoints()
@@ -107,7 +107,7 @@ def main():
 if __name__ == "__main__":
     main()
 ``` 
-### How to retrieve control points and knot vectors
+### How to retrieve control points and knot vectors:
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
