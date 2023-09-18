@@ -70,7 +70,7 @@ The potential reduction of GGQ rules with respect to classical Gauss rules is sh
 Get integration points in one list:
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESoimport PyQuESo
+from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoParameters.json")
