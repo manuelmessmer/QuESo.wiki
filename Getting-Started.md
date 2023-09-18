@@ -108,6 +108,7 @@ if __name__ == "__main__":
     main()
 ``` 
 ### How to retrieve control points and knot vectors:
+Ensure `b_spline_mesh` in `QuESoParameters.json` is set to `"b_spline_mesh": true`.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
