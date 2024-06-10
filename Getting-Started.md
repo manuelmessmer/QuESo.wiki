@@ -81,7 +81,7 @@ def main():
         u = point[0] # x-coordinate in parametric space of background element.
         v = point[1] # y-coordinate in parametric space of background element.
         w = point[2] # z-coordinate in parametric space of background element.
-        weight = point.GetWeight()
+        weight = point.Weight()
 
 if __name__ == "__main__":
     main()
