@@ -1,5 +1,6 @@
 
 ## How-To
+This page may contain deprecated information. I will update it soon.
 ### How to run QuESo from Python:
 QuESo has a user-friendly Python interface. The `QuESo_main.py` for running a simulation contains the following lines:
 ```python
