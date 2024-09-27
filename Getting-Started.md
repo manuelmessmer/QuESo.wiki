@@ -13,7 +13,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-You can specify all available Settings in the `QuESoSettings.json` input file:
+You can specify all available Settings in the `QuESoSettings.json` input file, e.g.:
 ```json
 {
     "general_settings"   : {
@@ -115,7 +115,7 @@ if __name__ == "__main__":
     main()
 ``` 
 ### How to retrieve control points and knot vectors:
-Ensure `b_spline_mesh` in `QuESoSettings.json` is set to `"b_spline_mesh": true`.
+Ensure `grid_type` in `QuESoSettings.json` is set to `"grid_type": "b_spline_grid"`.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
@@ -124,7 +124,7 @@ def main():
     pyqueso = PyQuESo("QuESoSettings.json")
     pyqueso.Run()
 
-    volume = pyqueso.GetBSplineVolume()
+    volume = pyqueso.GetBSplineVolume("open_knot_vector")
 
     n_cps_u = volume.NumberControlPointsInU() # Control points in x-direction
     n_cps_v = volume.NumberControlPointsInV() # Control points in y-direction
