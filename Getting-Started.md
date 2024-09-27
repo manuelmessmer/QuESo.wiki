@@ -7,21 +7,23 @@ QuESo has a user-friendly Python interface. The `QuESo_main.py` for running a si
 from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso = PyQuESo("QuESoSettings.json")
     pyqueso.Run()
 
 if __name__ == "__main__":
     main()
 ```
-You can specify all available parameters in the `QuESoParameters.json` input file:
+You can specify all available Settings in the `QuESoSettings.json` input file:
 ```json
 {
     "general_settings"   : {
         "input_filename"  : "input_brep.stl",
+        "output_directory_name": "queso_output",
+        "write_output_to_file": true,
         "echo_level"      : 1
     },
-    "mesh_settings"     : {
-        "b_spline_mesh" : true,
+    "background_grid_settings"     : {
+        "grid_type" : "b_spline_grid",
         "lower_bound_xyz": [-1.5, -1.5, -1.0],
         "upper_bound_xyz": [1.5, 1.5, 11.0],
         "lower_bound_uvw": [-1.5, -1.5, -1.0],
@@ -31,7 +33,8 @@ You can specify all available parameters in the `QuESoParameters.json` input fil
     },
     "trimmed_quadrature_rule_settings"     : {
         "moment_fitting_residual" : 1.0e-8,
-        "min_element_volume_ratio" : 1.0e-3
+        "min_element_volume_ratio" : 1.0e-3,
+        "neglect_elements_if_stl_is_flawed" : true
     },
     "non_trimmed_quadrature_rule_settings" : {
         "integration_method" : "GGQ_Optimal"
@@ -39,19 +42,23 @@ You can specify all available parameters in the `QuESoParameters.json` input fil
 }
 ```
 * `input_filename`: STL file containing the B-Rep model to be analyzed. An STL file can be easily exported from any CAD software.
+* `output_directory_name`: Directory for output files.
+* `write_output_to_file`: Output files are only stored if `write_output_to_file : true`.
 * `echo_level`: Console output level. The higher the `echo_level`, the more information is printed to your console.
-* `b_spline_mesh`: Flag to construct quadrature rules for standard hexahedral finite element discretizations or trivariate B-Spline patches.
+
+* `grid_type`: Flag to construct quadrature rules for standard hexahedral finite element discretizations or trivariate B-Spline patches. Options: `b_spline_grid` or `hexahedral_fe_grid`.
 * `lower_bound_xyz`: Lower bound of background mesh. 
 * `upper_bound_xyz`: Upper bound of background mesh. 
 * `lower_bound_uvw`: Lower bound of parametric space. 
 * `upper_bound_uvw`: Upper bound of parametric space. 
 
-   * If `b_spline_mesh: true`, `lower_bound_uvw` and `upper_bound_uvw` define the extreme points of the knot spans. It is recommended to set `lower_bound_uvw = lower_bound_xyz` and `upper_bound_uvw = upper_bound_xyz`. 
-   * If `b_spline_mesh: false`, `lower_bound_uvw` and `upper_bound_uvw` define the integration space of the hexahedral element, most likely `[[-1, -1, -1], [1, 1, 1]]`.
+   * If `grid_type: b_spline_grid`, `lower_bound_uvw` and `upper_bound_uvw` define the extreme points of the knot spans. It is recommended to set `lower_bound_uvw = lower_bound_xyz` and `upper_bound_uvw = upper_bound_xyz`. 
+   * If `grid_type: hexahedral_fe_grid`, `lower_bound_uvw` and `upper_bound_uvw` define the integration space of the hexahedral element, most likely `[[-1, -1, -1], [1, 1, 1]]`.
 * `polynomial_order`: Polynomial order of the basis functions. They can be chosen differently in each spatial direction.  
 * `number_of_elements`: Number of elements/knot spans in each spatial direction.
 * `moment_fitting_residual`: QuESo solves the moment fitting equation (MFE) for each cut element. To achieve an efficient quadrature rule, the MFE is solved during the iterative process of a point elimination algorithm [1]. The algorithm is initialized with a large number of points (more points than we want to have in the final quadrature rule). In each iteration, 'bad' or insignificant integration points are removed from the predefined set. The process is stopped when the `moment_fitting_residual` is exceeded. The final quadrature rule will contain  $n \leq (p+1)^3$ points per cut element.
 * `min_element_volume_ratio`: QuESo computes the volume of each cut element with respect to the volume of the non-cut element. Only elements that exceed `min_element_volume_ratio` are considered as active elements.
+* `neglect_elements_if_stl_is_flawed`: QuESo identifies potential flaws in the input STL. If `neglect_elements_if_stl_is_flawed : true`, all elements that cut a severely flawed section of the input STL are neglected.
 * `integration_method`: Integration method for non-cut/full elements. QuESo can exploit the continuity properties of the B-Splines to reduce the number of required integration points. These special quadrature rules are referred to as Generalized Gaussian Quadrature (GGQ) rules. QuESo uses a novel decomposition algorithm to apply the GGQ rules to non-tensor product domains [1]. Also, classical Gauss quadrature rules are supported. Note that GGQ rules may only be used for B-Spline background meshes. Available options are:
   * `Gauss`: Classical Gauss rule; $n=(p+1)^3$ points per element.
   * `Gauss_Reduced1`: 1st order reduced Gauss rule; $n=(p)^3$ points per element (No exact integration). 
@@ -73,7 +80,7 @@ Get integration points in one list:
 from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso = PyQuESo("QuESoSettings.json")
     pyqueso.Run()
 
     points = pyqueso.GetIntegrationPoints()
@@ -92,7 +99,7 @@ Get integration points per element:
 from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso = PyQuESo("QuESoSettings.json")
     pyqueso.Run()
 
     elements = pyqueso.GetElements()
@@ -108,13 +115,13 @@ if __name__ == "__main__":
     main()
 ``` 
 ### How to retrieve control points and knot vectors:
-Ensure `b_spline_mesh` in `QuESoParameters.json` is set to `"b_spline_mesh": true`.
+Ensure `b_spline_mesh` in `QuESoSettings.json` is set to `"b_spline_mesh": true`.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
 
 def main():
-    pyqueso = PyQuESo("QuESoParameters.json")
+    pyqueso = PyQuESo("QuESoSettings.json")
     pyqueso.Run()
 
     volume = pyqueso.GetBSplineVolume()
