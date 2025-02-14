@@ -187,5 +187,67 @@ Number of elements in the background grid in each spatial direction. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 properties of the B-Spline bases. As a result, `ggq_optimal` uses significanlty fewer points than standard `gauss`, while maintaining the same
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-accuracy. For more information, please see: .
+accuracy. For more information, please see: [https://doi.org/10.1016/j.cma.2022.115584](https://doi.org/10.1016/j.cma.2022.115584).
 <br>
+
+# `conditions_settings_list`
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+List of sub-dictionary containing all condition settings. <br>
+> _DataType_ &nbsp; `queso::List`
+
+***
+
+# `condition_settings`
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Sub-dictionary containing all settings associated to one condition. <br>
+> _DataType_ &nbsp; `queso::Dictionary`
+
+***
+
+**`condition_id`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Id of condition. <br>
+> _DataType_ &nbsp; `int` <br>
+
+
+***
+
+**`input_filename`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Geometry where the condition shall be imposed. <br>
+> _DataType_ &nbsp; STL file. <br>
+
+***
+
+**`condition_type`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Placeholder that can be used by the user. <br>
+> _DataType_ &nbsp; `string` <br>
+
+***
+
+**`modulus`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Placeholder that can be used by the user. <br>
+> _DataType_ &nbsp; `string` <br>
+
+***
+
+**`direction`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Placeholder that can be used by the user. <br>
+> _DataType_ &nbsp; `string` <br>
+
+***
+
+**`value`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Placeholder that can be used by the user. <br>
+> _DataType_ &nbsp; `string` <br>
+
+***
+
+**`penalty_factor`**
+> _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Placeholder that can be used by the user. <br>
+> _DataType_ &nbsp; `string` <br>
