@@ -16,8 +16,8 @@ The higher the `echo_level`, the more information is printed to the console. <br
 
 ## `input_filename`
 > **_Brief_** &nbsp;
-Geometry to be processed. <br>
-> **_DataType_** &nbsp; STL file.
+Geometry (STL file) to be processed. <br>
+> **_DataType_** &nbsp; `string`
 
 ***
 
@@ -180,8 +180,8 @@ Id of condition. <br>
 
 ## `input_filename`
 > **_Brief_** &nbsp;
-Geometry where the condition shall be imposed. <br>
-> **_DataType_** &nbsp; STL file. <br>
+Geometry (STL file) where the condition shall be imposed. <br>
+> **_DataType_** &nbsp; `string` <br>
 
 ***
 
