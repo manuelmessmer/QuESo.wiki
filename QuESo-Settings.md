@@ -39,7 +39,8 @@ Directory where all computed results, e.g., integration points, will be stored. 
 
 # `background_grid_settings`
 > _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-Sub-dictionary containing all settings related to the background grid, which may serve as a computational mesh in a subsequent finite element &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Sub-dictionary containing all settings related to the background grid, which may serve as a computational mesh in a subsequent finite element
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 analysis. <br>
 > _DataType_ &nbsp; `queso::Dictionary`
 
