@@ -229,25 +229,25 @@ Placeholder that can be used by the user. <br>
 **`modulus`**
 > _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Placeholder that can be used by the user. <br>
-> _DataType_ &nbsp; `string` <br>
+> _DataType_ &nbsp; `double` <br>
 
 ***
 
 **`direction`**
 > _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Placeholder that can be used by the user. <br>
-> _DataType_ &nbsp; `string` <br>
+> _DataType_ &nbsp; `ArrayOf3Doubles` <br>
 
 ***
 
 **`value`**
 > _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Placeholder that can be used by the user. <br>
-> _DataType_ &nbsp; `string` <br>
+> _DataType_ &nbsp; `ArrayOf3Doubles` <br>
 
 ***
 
 **`penalty_factor`**
 > _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Placeholder that can be used by the user. <br>
-> _DataType_ &nbsp; `string` <br>
+> _DataType_ &nbsp; `double` <br>
