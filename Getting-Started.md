@@ -92,31 +92,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-### How to run unit tests
-QuESo has a C++ and a Python unit test suite.
-You can run the corresponding tests with the following driver files.
 
-Linux ([run_tests](https://github.com/manuelmessmer/QuESo/blob/main/run_tests)):
-```console
-./run_tests [option]
-```
-Windows ([run_tests.cmd](https://github.com/manuelmessmer/QuESo/blob/main/run_tests.cmd)):
-```console
-run_tests.cmd [option]
-```
-Available [options]: `py` or `cpp`.
-
-There is also a large test using nearly 5000 STLs of the [Thingi10K database](https://ten-thousand-models.appspot.com/). To run the test, you must download the corresponding files first. 
-
-Linux ([run_tests](https://github.com/manuelmessmer/QuESo/blob/main/run_tests)):
-```console
-./run_tests thingi10k /path/to/downloaded/thingi10k/STLs
-```
-
-Windows ([run_tests.cmd](https://github.com/manuelmessmer/QuESo/blob/main/run_tests.cmd)):
-```console
-run_tests.cmd thingi10k /path/to/downloaded/thingi10k/STLs
-```
 
 ## References
 - [1] Manuel Meßmer, Tobias Teschemacher, Lukas F. Leidinger, Roland Wüchner, Kai-Uwe Bletzinger, Efficient CAD-integrated isogeometric analysis of trimmed solids, Comput. Methods Appl. Mech. Engrg. 400 (2022) 115584, https://doi.org/10.1016/j.cma.2022.115584.
