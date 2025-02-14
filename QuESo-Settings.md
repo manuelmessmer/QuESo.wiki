@@ -1,4 +1,4 @@
-You can specify all available Settings in the `QuESoSettings.json` input file. 
+All available settings can be specified in `QuESoSettings.json`. Internally all information is stored within a `queso::Dictionary` instance. The following list shall give an overview over the settings available in QuESo. 
 
 # `general_settings`
 > **_Brief_** &nbsp; Sub-dictionary containing all general settings. <br>
