@@ -40,7 +40,6 @@ Directory where all computed results, e.g., integration points, will be stored. 
 # `background_grid_settings`
 > _Brief_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Sub-dictionary containing all settings related to the background grid, which may serve as a computational mesh in a subsequent finite element
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 analysis. <br>
 > _DataType_ &nbsp; `queso::Dictionary`
 
@@ -81,11 +80,8 @@ Lower bound of the background grid in parametric space. <br>
 > _DataType_ &nbsp; `ArrayOf3Doubles` <br>
 > _Detail_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `lower_bound_uvw` defines the lower
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 bound of the finite elements' parametric space, which most likely is `lower_bound_uvw : [-1.0, -1.0, -1.0]`. If `grid_type : b_spline_mesh`,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-`lower_bound_uvw` defines the lower bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-to match the physical space, such that `lower_bound_xyz` and `lower_bound_uvw` are the same.
+`lower_bound_uvw` defines the lower bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `lower_bound_xyz` and `lower_bound_uvw` are the same.
 
 ***
 
@@ -95,11 +91,8 @@ Upper bound of the background grid in parametric space. <br>
 > _DataType_ &nbsp; `ArrayOf3Doubles` <br>
 > _Detail_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `upper_bound_uvw` defines the upper
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 bound of the finite elements' parametric space, which most likely is `upper_bound_uvw : [1.0, 1.0, 1.0]`. If `grid_type : b_spline_mesh`,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-`upper_bound_uvw` defines the upper bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-to match the physical space, such that `upper_bound_xyz` and `upper_bound_uvw` are the same.
+`upper_bound_uvw` defines the upper bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `upper_bound_xyz` and `upper_bound_uvw` are the same.
 
 ***
 
@@ -132,7 +125,6 @@ Maximum residual allowed for the moment fitting equations. <br>
 > _Default_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `1e-10` <br>
 > _Detail_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 > General-rule of-thumb: The smaller `moment_fitting_residual`, the more accurate the final quadrature rule. However, extremely small values 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 increase the burden on the algorithm. I recommend values between [1e-5, 1e-10] <br>
 
 ***
@@ -144,7 +136,6 @@ Minimum size for trimmed/cut elements. <br>
 > _Default_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `1e-3` <br>
 > _Detail_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 > QuESo will only consider elements with a `element_volume_ratio` larger than `min_element_volume_ratio`. The `element_volume_ratio` is the 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 actual volume of a cut/trimmed element with respect to its entire volume (if it was full). You can set `min_element_volume_ratio` to `0.0`. <br>
 
 ***
@@ -155,12 +146,9 @@ Allows to neglect elements that contain a severly flawed part of the input STL. 
 > _DataType_ &nbsp; `bool` <br>
 > _Default_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `true` <br>
 > _Detail_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
-> QuESo is designed to process flawed STLs robustly. Such STLs may contain overlaps, gaps, etc. Altough the overall result is not affected by &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-these flaws, the integration points in the vicinity of the flaws can be quite inaccurate and potentially lead to problems in a subsequent element &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-analysis. If `neglect_elements_if_stl_is_flawed : true`, QuESo will neglect all those elements, where the STL is so bad, that 
-it is no possible to
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-derive an appropriate quadrarure rule from it. 
+> QuESo is designed to process flawed STLs robustly. Such STLs may contain overlaps, gaps, etc. Altough the overall result is not affected by
+these flaws, the integration points in the vicinity of the flaws can be quite inaccurate and potentially lead to problems in a subsequent element analysis. If `neglect_elements_if_stl_is_flawed : true`, QuESo will neglect all those elements, where the STL is so bad, that 
+it is no possible to derive an appropriate quadrarure rule from it. 
 
 ***
 
@@ -185,9 +173,7 @@ Number of elements in the background grid in each spatial direction. <br>
 > _Options_ &nbsp;&nbsp;&nbsp;&nbsp; [`gauss`, `gauss_reduced_1`, `gauss_reduced_2`, `ggq_optimal`, `ggq_reduced_1`, `ggq_reduced_2`] <br>
 > _Detail_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
 > GGQ rules are only applicable if `b_spline_grid : true`. These rules reduce the number of integration points by exploiting the continuity
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 properties of the B-Spline bases. As a result, `ggq_optimal` uses significanlty fewer points than standard `gauss`, while maintaining the same
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 accuracy. For more information, please see: [https://doi.org/10.1016/j.cma.2022.115584](https://doi.org/10.1016/j.cma.2022.115584).
 <br>
 
