@@ -160,6 +160,7 @@ accuracy. For more information, please see: [https://doi.org/10.1016/j.cma.2022.
 > **_Brief_** &nbsp;
 List of sub-dictionary containing all condition settings. <br>
 > **_DataType_** &nbsp; `queso::List`
+> **_Detail_** &nbsp; Items in the list can be accessed by index.
 
 ***
 
