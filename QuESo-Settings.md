@@ -138,7 +138,7 @@ Deprecated setting. Will be removed soon. <br>
 > **_Default_** &nbsp; `100` <br>
 <br>
 
-##  `non_trimmed_quadrature_rule_settings`
+#  `non_trimmed_quadrature_rule_settings`
 > **_Brief_** &nbsp;
 Sub-dictionary containing all settings related to the quadrature rules used for non_trimmed/full elements. <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
