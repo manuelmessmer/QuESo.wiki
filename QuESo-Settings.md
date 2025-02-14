@@ -139,34 +139,34 @@ Deprecated setting. Will be removed soon. <br>
 <br>
 
 ##  `non_trimmed_quadrature_rule_settings`
-> ## _Brief_ &nbsp;
+> **_Brief_** &nbsp;
 Sub-dictionary containing all settings related to the quadrature rules used for non_trimmed/full elements. <br>
-> ## _DataType_ &nbsp; `queso::Dictionary`
+> **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
 
 ## `integration_method`
-> ## _Brief_ &nbsp;
+> **_Brief_** &nbsp;
 Number of elements in the background grid in each spatial direction. <br>
-> ## _DataType_ &nbsp; `string` <br>
-> ## _Options_ &nbsp; [`gauss`, `gauss_reduced_1`, `gauss_reduced_2`, `ggq_optimal`, `ggq_reduced_1`, `ggq_reduced_2`] <br>
-> ## _Detail_ &nbsp; 
+> **_DataType_** &nbsp; `string` <br>
+> **_Options_** &nbsp; [`gauss`, `gauss_reduced_1`, `gauss_reduced_2`, `ggq_optimal`, `ggq_reduced_1`, `ggq_reduced_2`] <br>
+> **_Detail_** &nbsp; 
 > GGQ rules are only applicable if `b_spline_grid : true`. These rules reduce the number of integration points by exploiting the continuity
 properties of the B-Spline bases. As a result, `ggq_optimal` uses significanlty fewer points than standard `gauss`, while maintaining the same
 accuracy. For more information, please see: [https://doi.org/10.1016/j.cma.2022.115584](https://doi.org/10.1016/j.cma.2022.115584).
 <br>
 
 # `conditions_settings_list`
-> ## _Brief_ &nbsp;
+> **_Brief_** &nbsp;
 List of sub-dictionary containing all condition settings. <br>
-> ## _DataType_ &nbsp; `queso::List`
+> **_DataType_** &nbsp; `queso::List`
 
 ***
 
 # `condition_settings`
-> ## _Brief_ &nbsp;
+> **_Brief_** &nbsp;
 Sub-dictionary containing all settings associated to one condition. <br>
-> ## _DataType_ &nbsp; `queso::Dictionary`
+> **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
 
@@ -200,9 +200,9 @@ Placeholder that can be used by the user. <br>
 ***
 
 ## `direction`
-> ## _Brief_ &nbsp;
+> **_Brief_** &nbsp;
 Placeholder that can be used by the user. <br>
-> ## _DataType_ &nbsp; `ArrayOf3Doubles` <br>
+> **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 
 ***
 
