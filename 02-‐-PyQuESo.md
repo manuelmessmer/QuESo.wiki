@@ -1,5 +1,7 @@
 ## Background grid
 
+QuESos' integration points are associated to a specific background grid.
+
 ```
                             *--------*--------*--------*--------* <-- upper_bound_xyz
                            /        /        /        /        /|
@@ -18,13 +20,11 @@
                     *--------*--------*--------*--------* *       
                     |        |        |        |        |/        
 lower_bound_xyz --> *--------*--------*--------*--------*  
-
-
-
 ```
 
 
-> **_Detail_** &nbsp; Generally, the background grid is defined by `lower_bound_xyz`, `upper_bound_xyz`, and `number_of_elements`. Thereby, `lower_bound_xyz` and `upper_bound_xyz` define the bounding box (the extreme points) of the background grid in physical space. Based on `number_of_elements` the 'bounding box' is then split uniformly into `number_of_elements[0]` in x-direction, `number_of_elements[1]` in y-direction, and `number_of_elements[2]` in z-direction. If QuESos' integration points shall be used in a third-party software, e.g., finite element solver, the same background grid must be used as computational mesh.
+> **_Explanation_** <br>
+Generally, the background grid is defined by `lower_bound_xyz`, `upper_bound_xyz`, and `number_of_elements`. Thereby, `lower_bound_xyz` and `upper_bound_xyz` define the bounding box (the extreme points) of the background grid in physical space. Based on `number_of_elements` the 'bounding box' is then split uniformly into `number_of_elements[0]` in x-direction, `number_of_elements[1]` in y-direction, and `number_of_elements[2]` in z-direction. If QuESos' integration points shall be used in a third-party software, e.g., finite element solver, the same background grid must be used as computational mesh. In the above `example number_of_elements : [4, 4, 4]` holds.
 
 ## Hello World
 
