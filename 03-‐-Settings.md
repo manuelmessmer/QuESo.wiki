@@ -1,13 +1,13 @@
 All available settings can be specified in `QuESoSettings.json`. Internally all information is stored within a `queso::Dictionary` instance. The following list shall give an overview over the settings available in QuESo. 
 
-# `general_settings`
+## `general_settings`
 > **_Brief_** &nbsp;
 Sub-dictionary containing all general settings. <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
 
-## `echo_level`
+### `echo_level`
 > **_Brief_** &nbsp;
 The higher the `echo_level`, the more information is printed to the console. <br>
 > **_DataType_** &nbsp; `int` <br>
@@ -15,14 +15,14 @@ The higher the `echo_level`, the more information is printed to the console. <br
 
 ***
 
-## `input_filename`
+### `input_filename`
 > **_Brief_** &nbsp;
 Geometry (STL file) to be processed. <br>
 > **_DataType_** &nbsp; `string`
 
 ***
 
-## `write_output_to_file`
+### `write_output_to_file`
 > **_Brief_** &nbsp;
 If `write_output_to_file : true` all computed results, e.g., integration points, will be written to file. <br>
 > **_DataType_** &nbsp; `bool` <br>
@@ -30,20 +30,20 @@ If `write_output_to_file : true` all computed results, e.g., integration points,
 
 ***
 
-## `output_directory_name`
+### `output_directory_name`
 > **_Brief_** &nbsp;Directory where all computed results, e.g., integration points, will be stored. Only relevant if `write_output_to_file : true`. <br>
 > **_DataType_** &nbsp; `string` <br>
 > **_Default_** &nbsp; `queso_output/` <br>
 <br>
 
-# `background_grid_settings`
+## `background_grid_settings`
 > **_Brief_** &nbsp; Sub-dictionary containing all settings related to the background grid, which may serve as a computational mesh in a subsequent finite element
 analysis. <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
 
-## `grid_type`
+### `grid_type`
 > **_Brief_** &nbsp;Define the discretization type of the used background grid. <br>
 > **_DataType_** &nbsp; `string`<br>
 > **_Options_** &nbsp; [`b_spline_grid`, `hexahedral_fe_mesh`] <br>
@@ -52,41 +52,41 @@ analysis. <br>
 
 ***
 
-## `lower_bound_xyz`
+### `lower_bound_xyz`
 > **_Brief_** &nbsp;Lower bound of the background grid in physical space. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 > **_Detail_** &nbsp;The background grid must contain the entire STL file.
 
 ***
 
-## `upper_bound_xyz`
+### `upper_bound_xyz`
 > **_Brief_** &nbsp; Upper bound of the background grid in physical space. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 > **_Detail_** &nbsp; The background grid must contain the entire STL file.
 
 ***
 
-## `lower_bound_uvw`
+### `lower_bound_uvw`
 > **_Brief_** &nbsp; Lower bound of the background grid in parametric space. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 > **_Detail_** &nbsp; This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `lower_bound_uvw` defines the lower bound of the finite elements' parametric space, which most likely is `lower_bound_uvw : [-1.0, -1.0, -1.0]`. If `grid_type : b_spline_mesh`, `lower_bound_uvw` defines the lower bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `lower_bound_xyz` and `lower_bound_uvw` are the same.
 
 ***
 
-## `upper_bound_uvw`
+### `upper_bound_uvw`
 > **_Brief_** &nbsp; Upper bound of the background grid in parametric space. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 > **_Detail_** &nbsp; This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `upper_bound_uvw` defines the upper bound of the finite elements' parametric space, which most likely is `upper_bound_uvw : [1.0, 1.0, 1.0]`. If `grid_type : b_spline_mesh`, `upper_bound_uvw` defines the upper bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `upper_bound_xyz` and `upper_bound_uvw` are the same.
 
 ***
 
-## `polynomial_order`
+### `polynomial_order`
 > **_Brief_** &nbsp; Polynomial degree of the shape functions associated to the background grid. <br>
 > **_DataType_** &nbsp; `ArrayOf3Ints` <br>
 
 ***
 
-## `number_of_elements`
+### `number_of_elements`
 > **_Brief_** &nbsp;bNumber of elements in the background grid in each spatial direction. <br>
 > **_DataType_** &nbsp; `ArrayOf3Ints` <br>
 > **_Detail_** &nbsp; Based on `number_of_elements`, `lower_bound_uvw`, `upper_bound_uvw`, QuESo creates the respective background grid. 
@@ -99,7 +99,7 @@ Sub-dictionary containing all settings related to the quadrature rules used for 
 
 ***
 
-## `moment_fitting_residual`
+### `moment_fitting_residual`
 > **_Brief_** &nbsp; Maximum residual allowed for the moment fitting equations. <br>
 > **_DataType_** &nbsp; `double` <br>
 > **_Default_** &nbsp; `1e-10` <br>
@@ -109,7 +109,7 @@ increase the burden on the algorithm. I recommend values between [1e-5, 1e-10] <
 
 ***
 
-## `min_element_volume_ratio`
+### `min_element_volume_ratio`
 > **_Brief_** &nbsp;
 Minimum size for trimmed/cut elements. <br>
 > **_DataType_** &nbsp; `double` <br>
@@ -120,7 +120,7 @@ actual volume of a cut/trimmed element with respect to its entire volume (if it 
 
 ***
 
-## `neglect_elements_if_stl_is_flawed`
+### `neglect_elements_if_stl_is_flawed`
 > **_Brief_** &nbsp;
 Allows to neglect elements that contain a severly flawed part of the input STL. <br>
 > **_DataType_** &nbsp; `bool` <br>
@@ -132,21 +132,21 @@ it is no possible to derive an appropriate quadrarure rule from it.
 
 ***
 
-## `min_num_boundary_triangles`
+### `min_num_boundary_triangles`
 > **_Brief_** &nbsp;
 Deprecated setting. Will be removed soon. <br>
 > **_DataType_** &nbsp; `double` <br>
 > **_Default_** &nbsp; `100` <br>
 <br>
 
-#  `non_trimmed_quadrature_rule_settings`
+##  `non_trimmed_quadrature_rule_settings`
 > **_Brief_** &nbsp;
 Sub-dictionary containing all settings related to the quadrature rules used for non_trimmed/full elements. <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
 
-## `integration_method`
+### `integration_method`
 > **_Brief_** &nbsp;
 Number of elements in the background grid in each spatial direction. <br>
 > **_DataType_** &nbsp; `string` <br>
@@ -157,7 +157,7 @@ properties of the B-Spline bases. As a result, `ggq_optimal` uses significanlty 
 accuracy. For more information, please see: [https://doi.org/10.1016/j.cma.2022.115584](https://doi.org/10.1016/j.cma.2022.115584).
 <br>
 
-# `conditions_settings_list`
+## `conditions_settings_list`
 > **_Brief_** &nbsp;
 List of sub-dictionary containing all condition settings. <br>
 > **_DataType_** &nbsp; `queso::List` <br>
@@ -165,14 +165,14 @@ List of sub-dictionary containing all condition settings. <br>
 
 ***
 
-# `condition_settings`
+## `condition_settings`
 > **_Brief_** &nbsp;
 Sub-dictionary containing all settings associated to one condition. <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
 
-## `condition_id`
+### `condition_id`
 >  **_Brief_** &nbsp;
 Id of condition. <br>
 > **_DataType_** &nbsp; `int` <br>
@@ -180,42 +180,42 @@ Id of condition. <br>
 
 ***
 
-## `input_filename`
+### `input_filename`
 > **_Brief_** &nbsp;
 Geometry (STL file) where the condition shall be imposed. <br>
 > **_DataType_** &nbsp; `string` <br>
 
 ***
 
-## `condition_type`
+### `condition_type`
 > **_Brief_** &nbsp;
 Placeholder that can be used by the user. <br>
 > **_DataType_** &nbsp; `string` <br>
 
 ***
 
-## `modulus`
+### `modulus`
 > **_Brief_** &nbsp;
 Placeholder that can be used by the user. <br>
 > **_DataType_** &nbsp; `double` <br>
 
 ***
 
-## `direction`
+### `direction`
 > **_Brief_** &nbsp;
 Placeholder that can be used by the user. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 
 ***
 
-## `value`
+### `value`
 > **_Brief_** &nbsp;
 Placeholder that can be used by the user. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
 
 ***
 
-## `penalty_factor`
+### `penalty_factor`
 > **_Brief_** &nbsp;
 Placeholder that can be used by the user. <br>
 > **_DataType_** &nbsp; `double` <br>
