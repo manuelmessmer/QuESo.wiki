@@ -23,7 +23,7 @@ if __name__ == "__main__":
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for information on the model info.
 
 
-## Retrieve integration points 
+## Get integration points 
 The computed integration points can directly be accessed within the python script. Two different methods are described below.
 ### Global method
 First, we will collect all integration points in one _global_ list.
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 > **_See_** <br>
 > The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
-## Retrieve conditions 
+## Get conditions 
 QuESo also supports boundary conditions, e.g. to facilitate the application of Dirichlet or Neumann conditions.
 
 ```python
@@ -95,27 +95,38 @@ def main():
     pyqueso.Run()
 
     for condition in pyqueso.GetConditions():
-        settings = condition.GetSettings()
-        condition_id = settings.GetInt("condition_id")
+        condition_settings = condition.GetSettings()
+        condition_id = condition_settings.GetInt("condition_id")
         for condition_segment in condition.GetSegments():
             triangle_mesh_segment = condition_segment.GetTriangleMesh()
             num_triangles = triangle_mesh_segment.NumOfTriangles()
             for tri_id in range(num_triangles):
                 integration_method = 0
                 global_points = triangle_mesh_segment.GetIntegrationPointsGlobal(tri_id, integration_method)
+                for point in global_points:
+                    u = point[0]
+                    v = point[1]
+                    w = point[2]
+                    weight = point.Weight()
+                    normal = point.Normal()
 
 if __name__ == "__main__":
     main()
 ```
 > **_Explanation_** <br>
-> For each condition, the user can define settings in `QuESoSettings.json`. An example is given in [cantilever/QuESoSettings.json](https://github.com/manuelmessmer/QuESo/blob/main/examples/cantilever/QuESoSettings.json). This dictionary can be accessed via `condition.GetSettings()`. The condition_settings will also contain a STL filename. This STL model represents the geometry, where the boundary conditions shall be imposed. QuESo splits this boundary into smaller pieces, that do not cross the boundaries of the elements in the background grid. From these segments, the user can retrieve boundary integration points. 
+> For each condition, the user can define settings in `QuESoSettings.json`. An example is given in [cantilever/QuESoSettings.json](https://github.com/manuelmessmer/QuESo/blob/main/examples/cantilever/QuESoSettings.json). This dictionary can be accessed via `condition.GetSettings()`. The condition_settings will also contain a STL filename. This STL model represents the geometry, where the boundary conditions shall be imposed. QuESo splits this boundary into smaller pieces, that do not cross the boundaries of the elements in the background grid. From these segments, the user can retrieve the integration points to impose the boundary condition. The higher `integration_method`, the more points are generated per triangle. 
 >
 > 
 > **_See_** <br>
-> The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
+> [ConditionSettings](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#condition_settings) for all information that can be stored in `condition_settings`.
+>
+> **_Future Plans_** <br>
+> Add option to obtain integration points directly in parametric space. 
+> Add option to check if current segment is within active domain (inside an active element).
 
-## How to retrieve control points and knot vectors:
-Ensure `grid_type` in `QuESoSettings.json` is set to `"grid_type": "b_spline_grid"`.
+## Get BSpline mesh
+If `grid_type : b_spline_grid`, the respective BSpline mesh can directly be obtained from PyQuESo.
+
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
@@ -152,3 +163,5 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+> **_See_** <br>
+> [background_grid_settings](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#background_grid_settings) for more information.
