@@ -1,4 +1,4 @@
-### Hello World
+## Hello World
 
 PyQuESo is a user-friendly interface that allows you to run QuESo directly from Python. The `QuESo_main.py` file for running a simulation contains the following lines. 
 
@@ -15,7 +15,7 @@ if __name__ == "__main__":
 ```
 
 
-> **_Detail_** <br>
+> **_Explanation_** <br>
 > If `write_output_to_file : true`, the computed results, e.g., integration points, are written to a file and stored in `output_directory_name`. QuESo also provides useful information about the created model. This information can be found in `ModelInfo.json`, which is also stored in `output_directory_name`.
 >
 > **_See_** <br>
@@ -23,8 +23,10 @@ if __name__ == "__main__":
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for information on the model info.
 
 
-### How to retrieve the integration points in Python:
-Get integration points in one list:
+## Retrieve the integration points 
+The computed integration points can directly be accessed within the python script. Two different methods are described below.
+### Global method
+First, we will collect all integration points in one _global_ list.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
@@ -43,7 +45,13 @@ def main():
 if __name__ == "__main__":
     main()
 ``` 
-Get integration points per element:
+> **_Explanation_** <br>
+> Note that the integration points are given in the parametric space of the background element. Therefore, they can be directly used in any finite element solver.
+> **_See_** <br>
+> The specific parametric space can be defined in `lower_bound_uvw` and `upper_bound_uvw`.
+
+### Local method
+However, the integration points can also be accessed on element level. This provides a direct connection to the respective element.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
