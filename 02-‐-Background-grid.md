@@ -16,24 +16,6 @@ QuESo generates integration points for evaluating integrals over complex geometr
    y   x            *--------*--------*--------*--------*     * 
    | /              |        |        |        |        |    /  
    |/               *--------*--------*--------*--------*   *   
-   |----z           |   ## Background grid
-
-QuESo generates integration points for evaluating integrals over complex geometries, which may be provided in STL format. The integration points are associated with a specific background grid that can be used as a computational mesh in a subsequent finite element analysis.
-
-```
-                            *--------*--------*--------*--------* <-- upper_bound_xyz
-                           /        /        /        /        /|
-                          *--------*--------*--------*--------* |
-                         /        /        /        /        /  |
-                        *--------*--------*--------*--------*   |
-                       /        /        /        /        /    |
-                      *--------*--------*--------*--------*     |
-                     /        /        /        /        /      |
-                    *--------*--------*--------*--------*       |
-                    |        |        |        |        |      /*
-   y   x            *--------*--------*--------*--------*     * 
-   | /              |        |        |        |        |    /  
-   |/               *--------*--------*--------*--------*   *   
    |----z           |        |        |        |        |  /     
                     *--------*--------*--------*--------* *       
                     |        |        |        |        |/        
