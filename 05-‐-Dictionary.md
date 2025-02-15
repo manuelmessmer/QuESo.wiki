@@ -1,5 +1,24 @@
 This page aims to explain the `queso::Dictionary` class. The objects `Settings` and `ModelInfo` are both `queso::Dictionary` instances. In Python, `queso::Dictionary` has the following getter functions.
 
+> **_Function_** &nbsp; operator[ KeyName ] <br>
+> **_Argument_** &nbsp; KeyName [`string`] <br>
+> **_ReturnType_** &nbsp; `queso::Dictionary`
+
+***
+
+> **_Function_** &nbsp; GetList[ KeyName ] <br>
+> **_Argument_** &nbsp; KeyName [`string`] <br>
+> **_ReturnType_** &nbsp; `List<queso::Dictionary>`
+
+***
+
+> **_Function_** &nbsp; IsSet[ KeyName ] <br>
+> **_Argument_** &nbsp; KeyName [`string`] <br>
+> **_ReturnType_** &nbsp; `bool`
+> **_Brief_** &nbsp; Returns true if value is set.
+
+***
+
 > **_Function_** &nbsp; GetDoubleVector( KeyName ) <br>
 > **_Argument_** &nbsp; KeyName [`string`] <br>
 > **_ReturnType_** &nbsp; `ArrayOf3Doubles`
@@ -7,7 +26,7 @@ This page aims to explain the `queso::Dictionary` class. The objects `Settings` 
 ***
 
 > **_Function_** &nbsp; GetIntVector( KeyName ) <br>
-> **_Argument_** &nbsp; KeyName [`string`] <br>
+> **_Argument_** &nbsp; KeyName  [`string`] <br>
 > **_ReturnType_** &nbsp; `ArrayOf3Int`
 
 ***
