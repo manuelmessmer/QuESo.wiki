@@ -86,7 +86,7 @@ if __name__ == "__main__":
 > The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 
-### How to retrieve control points and knot vectors:
+## How to retrieve control points and knot vectors:
 Ensure `grid_type` in `QuESoSettings.json` is set to `"grid_type": "b_spline_grid"`.
 ```python
 # Project imports
