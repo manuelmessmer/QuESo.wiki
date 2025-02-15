@@ -47,11 +47,12 @@ if __name__ == "__main__":
 ``` 
 > **_Explanation_** <br>
 > Note that the integration points are given in the parametric space of the background element. Therefore, they can be directly used in any finite element solver.
+>
 > **_See_** <br>
-> The specific parametric space can be defined in `lower_bound_uvw` and `upper_bound_uvw`.
+> The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 ### Local method
-However, the integration points can also be accessed on element level. This provides a direct connection to the respective element.
+However, the integration points can also be accessed on element level. This provides a direct connection between integration points and the associated element.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
@@ -61,17 +62,30 @@ def main():
     pyqueso.Run()
 
     elements = pyqueso.GetElements()
-    for element in elements: 
+    for element in elements:
         lower_bound_xyz = element.LowerBoundXYZ()
         upper_bound_xyz = element.UpperBoundXYZ()
-        if element.IsTrimmed():
-            points_in_trimmed_element = element.GetIntegrationPoints()
-        else:
-            points_in_non_trimmed_element = element.GetIntegrationPoints()
+        element_id = element.ID()
+        is_trimmed = element.IsTrimmed()
+        points = element.GetIntegrationPoints()
+        for point in points:
+            u = point[0] # x-coordinate in parametric space of background element.
+            v = point[1] # y-coordinate in parametric space of background element.
+            w = point[2] # z-coordinate in parametric space of background element.
+            weight = point.Weight()
 
 if __name__ == "__main__":
     main()
 ``` 
+> **_Explanation_** <br>
+> `lower_bound_xyz` and `upper_bound_xyz` provide the information about the location and size of the current element. QuESo also assignes a unique `element.ID()` to each element. Picturing the entire grid, the element in the lower corner (located at the smallest x,y,z-values) is considered the first element (`element_id : 1`). From there QuESo orders the elements subsequently moving first along the x-axis, then the y-axis, and last the z-axis. 
+
+
+>
+> **_See_** <br>
+> The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
+
+
 ### How to retrieve control points and knot vectors:
 Ensure `grid_type` in `QuESoSettings.json` is set to `"grid_type": "b_spline_grid"`.
 ```python
