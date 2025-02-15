@@ -23,7 +23,7 @@ if __name__ == "__main__":
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for information on the model info.
 
 
-## Retrieve volume integration points 
+## Retrieve integration points 
 The computed integration points can directly be accessed within the python script. Two different methods are described below.
 ### Global method
 First, we will collect all integration points in one _global_ list.
@@ -79,14 +79,32 @@ if __name__ == "__main__":
 ``` 
 > **_Explanation_** <br>
 > `lower_bound_xyz` and `upper_bound_xyz` provide the information about the location and size of the current element. QuESo also assignes a unique `element.ID()` to each element. Picturing the entire grid, the element in the lower corner (located at the smallest x,y,z-values) is considered the first element (`element_id : 1`). From there QuESo orders the elements subsequently moving first along the x-axis, then the y-axis, and last the z-axis. 
-
-
 >
 > **_See_** <br>
 > The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
-## Retrieve boundary integration points 
+## Retrieve conditions 
+```
+# Project imports
+from QuESo_PythonApplication.PyQuESo import PyQuESo
 
+def main():
+    pyqueso = PyQuESo("QuESoSettings.json")
+    pyqueso.Run()
+
+    for condition in pyqueso.GetConditions():
+        settings = condition.GetSettings()
+        condition_id = settings.GetInt("condition_id")
+        for condition_segment in condition.GetSegments():
+            triangle_mesh_segment = condition_segment.GetTriangleMesh()
+            num_triangles = triangle_mesh_segment.NumOfTriangles()
+            for tri_id in range(num_triangles):
+                integration_method = 0
+                global_points = triangle_mesh_segment.GetIntegrationPointsGlobal(tri_id, integration_method)
+
+if __name__ == "__main__":
+    main()
+```
 ### Global method
 First, we will collect all integration points in one _global_ list.
 ```python
