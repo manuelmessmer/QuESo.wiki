@@ -1,4 +1,4 @@
-This page aims to explain the `queso::Dictionary` class. The objects `Settings` and `ModelInfo` are both `queso::Dictionary` instances. In Python, `queso::Dictionary` has the following getter functions.
+This page aims to explain the `queso::Dictionary` class. The objects `Settings` and `ModelInfo` are both `queso::Dictionary` instances. In Python, the `queso::Dictionary` has the following getter functions.
 
 > **_Function_** &nbsp; operator[ KeyName ] <br>
 > **_Argument_** &nbsp; KeyName [`string`] <br>
