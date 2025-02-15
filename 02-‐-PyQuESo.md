@@ -23,7 +23,7 @@ if __name__ == "__main__":
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for information on the model info.
 
 
-## Retrieve the integration points 
+## Retrieve volume integration points 
 The computed integration points can directly be accessed within the python script. Two different methods are described below.
 ### Global method
 First, we will collect all integration points in one _global_ list.
