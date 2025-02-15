@@ -16,9 +16,9 @@ if __name__ == "__main__":
 
 
 > **_Detail_** <br>
-If `write_output_to_file : true`, the computed results, e.g., integration points, are written to file and stored in `output_directory_name`. 
-QuESo also provides useful information about the created model. This information can be found in `ModelInfo.json`, which is also stored in `output_directory_name`. <br>
-> **_See_** <br> 
+> If `write_output_to_file : true`, the computed results, e.g., integration points, are written to a file and stored in `output_directory_name`. QuESo also provides useful information about the created model. This information can be found in `ModelInfo.json`, which is also stored in `output_directory_name`.
+>
+> **_See_** <br>
 [Settings](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings) for information on the respective QuESo settings. <br>
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for information on the model info.
 
