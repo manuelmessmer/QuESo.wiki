@@ -1,6 +1,6 @@
 ### Hello World
 
-PyQuESo is a user-friendly interface allowing you to run QuESo directly from Python. The `QuESo_main.py` for running a simulation contains the following lines. 
+PyQuESo is a user-friendly interface that allows you to run QuESo directly from Python. The `QuESo_main.py` file for running a simulation contains the following lines. 
 
 ```python
 # Project imports
