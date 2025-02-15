@@ -84,7 +84,9 @@ if __name__ == "__main__":
 > The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 ## Retrieve conditions 
-```
+QuESo also supports boundary conditions, e.g. to facilitate the application of Dirichlet or Neumann conditions.
+
+```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
 
@@ -105,26 +107,12 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-### Global method
-First, we will collect all integration points in one _global_ list.
-```python
-# Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
-
-def main():
-    pyqueso = PyQuESo("QuESoSettings.json")
-    pyqueso.Run()
-
-    points = pyqueso.GetIntegrationPoints()
-    for point in points:
-        u = point[0] # x-coordinate in parametric space of background element.
-        v = point[1] # y-coordinate in parametric space of background element.
-        w = point[2] # z-coordinate in parametric space of background element.
-        weight = point.Weight()
-
-if __name__ == "__main__":
-    main()
-``` 
+> **_Explanation_** <br>
+> For each condition, the user can define settings in `QuESoSettings.json`. An example is given in [cantilever/QuESoSettings.json](https://github.com/manuelmessmer/QuESo/blob/main/examples/cantilever/QuESoSettings.json). This dictionary can be accessed via `condition.GetSettings()`. The condition_settings will also contain a STL filename. This STL model represents the geometry, where the boundary conditions shall be imposed. QuESo splits this boundary into smaller pieces, that do not cross the boundaries of the elements in the background grid. From these segments, the user can retrieve boundary integration points. 
+>
+> 
+> **_See_** <br>
+> The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 ## How to retrieve control points and knot vectors:
 Ensure `grid_type` in `QuESoSettings.json` is set to `"grid_type": "b_spline_grid"`.
