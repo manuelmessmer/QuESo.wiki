@@ -10,4 +10,4 @@
 [03 - Settings](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings) <br>
 [04 - Model Info](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) <br>
 [05 - Dictionary](https://github.com/manuelmessmer/QuESo/wiki/05-%E2%80%90-Dictionary) <br>
-[06 - Testing](https://github.com/manuelmessmer/QuESo/wiki/05-%E2%80%90-Testing) <br>
+[06 - Testing](https://github.com/manuelmessmer/QuESo/wiki/06-%E2%80%90-Testing) <br>
