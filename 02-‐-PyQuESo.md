@@ -104,7 +104,7 @@ if __name__ == "__main__":
 > The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 ## Get conditions 
-QuESo also supports boundary conditions, e.g. to facilitate the application of Dirichlet or Neumann conditions.
+QuESo also supports boundary conditions, e.g. to facilitate the application of Dirichlet or Neumann conditions. The conditions can also be specified in `QuESoSettings.json`.
 
 ```python
 # Project imports
