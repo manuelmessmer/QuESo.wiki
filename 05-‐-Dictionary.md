@@ -14,7 +14,7 @@ This page aims to explain the `queso::Dictionary` class. The objects `Settings` 
 
 > **_Function_** &nbsp; IsSet[ KeyName ] <br>
 > **_Argument_** &nbsp; KeyName [`string`] <br>
-> **_ReturnType_** &nbsp; `bool`
+> **_ReturnType_** &nbsp; `bool` <br>
 > **_Brief_** &nbsp; Returns true if value is set.
 
 ***
