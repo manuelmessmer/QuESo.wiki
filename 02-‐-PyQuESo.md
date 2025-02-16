@@ -136,18 +136,18 @@ if __name__ == "__main__":
     main()
 ```
 > **_Explanation_** <br>
-> For each condition, the user can define settings in `QuESoSettings.json`. An example is given in [cantilever/QuESoSettings.json](https://github.com/manuelmessmer/QuESo/blob/main/examples/cantilever/QuESoSettings.json). This dictionary can be accessed via `condition.GetSettings()`. The condition_settings will also contain a STL filename. This STL model represents the geometry, where the boundary conditions shall be imposed. QuESo splits this boundary into smaller pieces, that do not cross the boundaries of the elements in the background grid. From these segments, the user can retrieve the integration points to impose the boundary condition. The higher `integration_method`, the more points are generated per triangle. 
+> `QuESoSettings.json` also allows the definition of conditions, e.g., Neumann or Dirichlet boundary conditions. An example is given in [cantilever/QuESoSettings.json](https://github.com/manuelmessmer/QuESo/blob/main/examples/cantilever/QuESoSettings.json). In Python the `condition_settings` can be accessed via `condition.GetSettings()`. The `condition_settings` must contain a `condition_id` and an `input_filename`. The `input_filename` must refer to an STL model that represents the geometry for which the boundary conditions are to apply. QuESo divides this boundary into smaller pieces that do not cross the boundaries of the elements in the background grid. From these segments, the user can retrieve the integration points to impose essential boundary conditions. The higher `integration_method`, the more points are generated per triangle. 
 >
 > 
 > **_See_** <br>
 > [ConditionSettings](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#condition_settings) for all information that can be stored in `condition_settings`.
 >
 > **_Future Plans_** <br>
-> Add option to obtain integration points directly in parametric space. 
-> Add option to check if current segment is within active domain (inside an active element).
+> Add an option to obtain integration points directly in parametric space. 
+> Add an option to check if current segment is within active domain (inside an active element).
 
 ## Get BSpline mesh
-If `grid_type : b_spline_grid`, the respective BSpline mesh can directly be obtained from PyQuESo.
+If `grid_type : b_spline_grid`, the respective BSpline mesh can be obtained from PyQuESo.
 
 ```python
 # Project imports
