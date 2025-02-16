@@ -24,7 +24,7 @@ if __name__ == "__main__":
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for information on the model info.
 
 ## Get ModelInfo
-The `ModelInfo` is a `queso::Dictionary` instance, which is created during every QuESo run and holds valuable information about the generated model.
+The `ModelInfo` (`queso::Dictionary` instance) can also be accessed directly in Python.
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
@@ -42,10 +42,10 @@ if __name__ == "__main__":
 ```
 > **_See_** <br>
 [ModelInfo](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) for all information stored in ModelInfo. <br>
-[Dictionary](https://github.com/manuelmessmer/QuESo/wiki/05-%E2%80%90-Dictionary) for how to access this information in Python.
+[Dictionary](https://github.com/manuelmessmer/QuESo/wiki/05-%E2%80%90-Dictionary) to learn how to access this information in Python.
 
 ## Get integration points 
-The computed integration points can directly be accessed within the python script. Two different methods are described below.
+There are two different methods to retrieve the computed integration points in Python.
 ### Global method
 First, we will collect all integration points in one _global_ list.
 ```python
@@ -67,10 +67,10 @@ if __name__ == "__main__":
     main()
 ``` 
 > **_Explanation_** <br>
-> Note that the integration points are given in the parametric space of the background element. Therefore, they can be directly used in any finite element solver.
+> Note that the integration points are given in the parametric space of the background element. 
 >
 > **_See_** <br>
-> The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
+> The specific parametric space can be defined using [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 ### Local method
 However, the integration points can also be accessed on element level. This provides a direct connection between integration points and the associated element.
