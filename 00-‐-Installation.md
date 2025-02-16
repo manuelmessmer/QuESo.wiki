@@ -17,7 +17,7 @@ Installation ([configure.sh](https://github.com/manuelmessmer/QuESo/tree/main/co
 ```console
 sh configure.sh
 ```
-To run QuESo make sure LD_LIBRARY_PATH and PYTHONPATH are pointing to your QuESo folder:
+To run QuESo make sure LD_LIBRARY_PATH and PYTHONPATH are pointing to your QuESo folders:
 ```console
 export PYTHONPATH=/path/to/QuESo/
 ```
@@ -26,8 +26,8 @@ export LD_LIBRARY_PATH=/path/to/QuESo/libs/
 ```
 ## Installation (Windows)
 Required packages:
-* [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install the Desktop development with C++ workload with the Visual Studio Installer to acquire all necessary dependencies to compile C++ projects.
-* [Download CMake](https://cmake.org/) <br> Once installing, please do not forget to mark the option: **Add CMake to the system PATH for all users**
+* [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install Desktop development with C++ workload using the Visual Studio Installer to acquire all the dependencies required to compile C++ projects.
+* [Download CMake](https://cmake.org/) <br> Please check this option during installation: **Add CMake to the system PATH for all users**
 * [Download Python](https://www.python.org/downloads/) <br> You will need at least Python 3.8 (recommended 3.8/3.9/3.10). **Do not use 3.11**.
 * [Download Boost](https://www.boost.org/users/download/) (Boost is only required for the cpp test suite ([QUESO_BUILD_TESTING=ON](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)). If cpp tests are not built, Boost is not needed.) <br> Extract the zip folder on your machine. 
 
