@@ -99,7 +99,8 @@ if __name__ == "__main__":
     main()
 ``` 
 > **_Explanation_** <br>
-> `lower_bound_xyz` and `upper_bound_xyz` provide the information about the location and size of the current element. QuESo also assignes a unique `element.ID()` to each element. Picturing the entire grid, the element in the lower corner (located at the smallest x,y,z-values) is considered the first element (`element_id : 1`). From there QuESo orders the elements subsequently moving first along the x-axis, then the y-axis, and last the z-axis. 
+> `lower_bound_xyz` and `upper_bound_xyz` provide information about the location and size of the current element. QuESo assigns each element
+a unique `element.ID()`. Picturing the entire grid, the element in the bottom corner (located at the smallest x,y,z-values) is considered the first element (`element_id : 1`). From there, QuESo arranges the elements in sequence, first along the x-axis, then the y-axis and finally the z-axis. `element.IsTrimmed()` returns `true`, if the element is cut/trimmed (intersects with the embedded boundary).
 >
 > **_See_** <br>
 > The specific parametric space can be defined in [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
