@@ -73,7 +73,7 @@ if __name__ == "__main__":
 > The specific parametric space can be defined using [`lower_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#lower_bound_uvw) and [`upper_bound_uvw`](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings#upper_bound_uvw).
 
 ### Local method
-However, the integration points can also be accessed on element level. This provides a direct connection between integration points and the associated element.
+The integration points can also be accessed at element level. 
 ```python
 # Project imports
 from QuESo_PythonApplication.PyQuESo import PyQuESo
