@@ -11,7 +11,7 @@ run_tests.cmd [option]
 ```
 Available [options]: `py` or `cpp`.
 
-There is also a large test using nearly 5000 STLs of the [Thingi10K database](https://ten-thousand-models.appspot.com/). To run the test, you must download the corresponding files first. 
+There is also a large test using nearly 5000 STLs from the [Thingi10K database](https://ten-thousand-models.appspot.com/). To run the test, you must download the corresponding files first. 
 
 Linux ([run_tests](https://github.com/manuelmessmer/QuESo/blob/main/run_tests)):
 ```console
