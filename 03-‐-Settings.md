@@ -174,7 +174,7 @@ Sub-dictionary containing all settings associated to one condition. <br>
 
 ### `condition_id`
 >  **_Brief_** &nbsp;
-Id of condition. <br>
+Id of condition. Must be set. <br>
 > **_DataType_** &nbsp; `int` <br>
 
 
@@ -182,7 +182,7 @@ Id of condition. <br>
 
 ### `input_filename`
 > **_Brief_** &nbsp;
-Geometry (STL file) where the condition shall be imposed. <br>
+Geometry (STL file) where the condition shall be imposed. Must be set. <br>
 > **_DataType_** &nbsp; `string` <br>
 
 ***
