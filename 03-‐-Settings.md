@@ -1,4 +1,4 @@
-All available settings can be specified in `QuESoSettings.json`. Internally all information is stored within a `queso::Dictionary` instance. The following list shall give an overview over the settings available in QuESo. 
+All available settings can be specified in `QuESoSettings.json`. Internally, the information is stored in a `queso::Dictionary` instance. The following list provides an overview of the settings available in QuESo. 
 
 ## `general_settings`
 > **_Brief_** &nbsp;
