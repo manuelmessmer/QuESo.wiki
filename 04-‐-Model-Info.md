@@ -1,7 +1,7 @@
 The model info is created during every run of QuESo. Internally, the data is stored in a `queso::Dictionary` instance. If `write_output_to_file : true`, the model info is stored in a file called `ModelInfo.json`, which is located in `output_directory_name`.
 
 # `embedded_geometry_info`
-> **_Brief_** &nbsp; Sub-dictionary related to all information about the embedded geometry (input STL). <br>
+> **_Brief_** &nbsp; Sub-dictionary containing all information about the embedded geometry (input STL). <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
@@ -21,7 +21,7 @@ Physical volume of the embedded geometry (input STL). <br>
 ***
 
 # `quadrature_info`
-> **_Brief_** &nbsp; Subdictionary related to all info about the computed quadrature rules. <br>
+> **_Brief_** &nbsp; Sub-dictionary containing all information about the computed quadrature rules. <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
@@ -62,7 +62,7 @@ Average number of integration points contained within one cut/trimmed element. <
 ***
 
 # `background_grid_info`
-> **_Brief_** &nbsp; Subdictionary related to the info about the computed background grid (input STL). <br>
+> **_Brief_** &nbsp; Sub-dictionary containing all information about the computed background grid (input STL). <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
