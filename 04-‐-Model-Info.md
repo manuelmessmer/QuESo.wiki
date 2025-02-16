@@ -1,7 +1,7 @@
 The model info is created during every run of QuESo. Internally, the data is stored in a `queso::Dictionary` instance. If `write_output_to_file : true`, the model info is stored in a file called `ModelInfo.json`, which is located in `output_directory_name`.
 
 # `embedded_geometry_info`
-> **_Brief_** &nbsp; Subdictionary related to all info about the embedded geometry (input STL). <br>
+> **_Brief_** &nbsp; Sub-dictionary related to all information about the embedded geometry (input STL). <br>
 > **_DataType_** &nbsp; `queso::Dictionary`
 
 ***
