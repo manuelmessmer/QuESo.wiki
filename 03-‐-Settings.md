@@ -87,7 +87,7 @@ analysis. <br>
 ***
 
 ### `number_of_elements`
-> **_Brief_** &nbsp;bNumber of elements in the background grid in each spatial direction. <br>
+> **_Brief_** &nbsp; Number of elements in the background grid in each spatial direction. <br>
 > **_DataType_** &nbsp; `ArrayOf3Ints` <br>
 > **_Detail_** &nbsp; Based on `number_of_elements`, `lower_bound_uvw`, `upper_bound_uvw`, QuESo creates the respective background grid. 
 <br>
@@ -105,7 +105,7 @@ Sub-dictionary containing all settings related to the quadrature rules used for 
 > **_Default_** &nbsp; `1e-10` <br>
 > **_Detail_** &nbsp;
 > General-rule of-thumb: The smaller `moment_fitting_residual`, the more accurate the final quadrature rule. However, extremely small values 
-increase the burden on the algorithm. I recommend values between [1e-5, 1e-10] <br>
+increase the burden on the algorithm. I recommend values between [1e-5, 1e-10]. <br>
 
 ***
 
@@ -127,8 +127,7 @@ Allows to neglect elements that contain a severly flawed part of the input STL. 
 > **_Default_** &nbsp; `true` <br>
 > **_Detail_** &nbsp;
 > QuESo is designed to process flawed STLs robustly. Such STLs may contain overlaps, gaps, etc. Altough the overall result is not affected by
-these flaws, the integration points in the vicinity of the flaws can be quite inaccurate and potentially lead to problems in a subsequent element analysis. If `neglect_elements_if_stl_is_flawed : true`, QuESo will neglect all those elements, where the STL is so bad, that 
-it is no possible to derive an appropriate quadrarure rule from it. 
+these flaws, the integration points in the vicinity of the flaws can be quite inaccurate and potentially lead to problems in a subsequent element analysis. If `neglect_elements_if_stl_is_flawed : true`, QuESo neglects all those elements for which the STL is so poor that it is not possible to derive a suitable quadrature rule from it.
 
 ***
 
@@ -159,7 +158,7 @@ accuracy. For more information, please see: [https://doi.org/10.1016/j.cma.2022.
 
 ## `conditions_settings_list`
 > **_Brief_** &nbsp;
-List of sub-dictionary containing all condition settings. <br>
+List of sub-dictionaries containing the condition settings. <br>
 > **_DataType_** &nbsp; `queso::List` <br>
 > **_Detail_** &nbsp; Items in the list can be accessed by index.
 
