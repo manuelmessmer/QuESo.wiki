@@ -69,14 +69,14 @@ analysis. <br>
 ### `lower_bound_uvw`
 > **_Brief_** &nbsp; Lower bound of the background grid in parametric space. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
-> **_Detail_** &nbsp; This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `lower_bound_uvw` defines the lower bound of the finite elements' parametric space, which most likely is `lower_bound_uvw : [-1.0, -1.0, -1.0]`. If `grid_type : b_spline_mesh`, `lower_bound_uvw` defines the lower bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `lower_bound_xyz` and `lower_bound_uvw` are the same.
+> **_Detail_** &nbsp; This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `lower_bound_uvw` defines the lower bound of the finite elements' parametric space (Gaussian integration space), which most likely is `lower_bound_uvw : [-1.0, -1.0, -1.0]`. If `grid_type : b_spline_mesh`, `lower_bound_uvw` defines the lower bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `lower_bound_xyz` and `lower_bound_uvw` are the same.
 
 ***
 
 ### `upper_bound_uvw`
 > **_Brief_** &nbsp; Upper bound of the background grid in parametric space. <br>
 > **_DataType_** &nbsp; `ArrayOf3Doubles` <br>
-> **_Detail_** &nbsp; This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `upper_bound_uvw` defines the upper bound of the finite elements' parametric space, which most likely is `upper_bound_uvw : [1.0, 1.0, 1.0]`. If `grid_type : b_spline_mesh`, `upper_bound_uvw` defines the upper bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `upper_bound_xyz` and `upper_bound_uvw` are the same.
+> **_Detail_** &nbsp; This parameter describes the parametric space of the background grid. If `grid_type : hexahedral_fe_mesh`, `upper_bound_uvw` defines the upper bound of the finite elements' parametric space (Gaussian integration space), which most likely is `upper_bound_uvw : [1.0, 1.0, 1.0]`. If `grid_type : b_spline_mesh`, `upper_bound_uvw` defines the upper bound of the parameter space of the entire B-Spline patch. The B-Spline parametric space may also be chosen to match the physical space, such that `upper_bound_xyz` and `upper_bound_uvw` are the same.
 
 ***
 
