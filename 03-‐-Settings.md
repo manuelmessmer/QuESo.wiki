@@ -44,7 +44,7 @@ analysis. <br>
 ***
 
 ### `grid_type`
-> **_Brief_** &nbsp;Define the discretization type of the used background grid. <br>
+> **_Brief_** &nbsp;Defines the discretization type of the used background grid. <br>
 > **_DataType_** &nbsp; `string`<br>
 > **_Options_** &nbsp; [`b_spline_grid`, `hexahedral_fe_mesh`] <br>
 > **_Default_** &nbsp; `b_spline_grid` <br>
