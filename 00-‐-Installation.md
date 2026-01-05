@@ -14,7 +14,7 @@ sudo apt-get install libboost-test-dev
 ```console
 pip install numpy scipy
 ```
-Install QuESo :cheese: 
+### Install QuESo :cheese: 
 ```console
 cmake --preset linux 
 cmake --build --preset linux --target install
@@ -46,7 +46,7 @@ export PYTHONPATH=/path/to/out/build_or_install/linux
 ```console
 pip install numpy scipy
 ```
-Install QuESo :cheese:
+### Install QuESo :cheese:
 ```console
 cmake --preset win
 cmake --build --preset win --target install
@@ -57,7 +57,7 @@ cmake --preset win -DQUESO_BUILD_TESTING=ON -DBoost_ROOT="path/to/vcpkg/installe
 cmake --build --preset win --target install
 ```
 
-Set paths.
+To run QuESo, make sure the `PYTHONPATH` is pointing to your build or installation folder, which will contain the QuESoPythonModule, e.g.,
 ```
 set PYTHONPATH=%PYTHONPATH%;C:/path/to/out/build_or_install/
 ```
