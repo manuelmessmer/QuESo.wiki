@@ -58,6 +58,6 @@ cmake --build --preset win --target install
 ```
 
 To run QuESo, make sure the `PYTHONPATH` is pointing to your build or installation folder, which will contain the QuESoPythonModule, e.g.,
-```
+```console
 set PYTHONPATH=%PYTHONPATH%;C:/path/to/out/build_or_install/
 ```
