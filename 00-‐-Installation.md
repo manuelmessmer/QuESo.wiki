@@ -61,7 +61,3 @@ To run QuESo, make sure the `PYTHONPATH` is pointing to your build or installati
 ```
 set PYTHONPATH=%PYTHONPATH%;C:/path/to/out/build_or_install/
 ```
-If you want to run the cpp tests, you also need to set the `PATH` to the compiled `unit_test_framework`.
-```
-set PATH=%PATH%;C:/path/vcpkg/installed/x64-windows/bin
-```
