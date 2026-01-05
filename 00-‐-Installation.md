@@ -1,60 +1,67 @@
 
 ## Installation (Linux)
-Install required packages.
+### Install required dependencies
 ```console
 sudo apt-get install python3-dev gcc g++ cmake 
 ```
-The following dependency is only required for the cpp test suite ([QUESO_BUILD_TESTING=ON](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)). If cpp tests are not built, `libboost-test-dev` is not needed.
+### Install optional dependencies
+The following dependency is only required for the cpp test suite: `-DQUESO_BUILD_TESTING=ON`. If cpp tests are not built, `libboost-test-dev` is not needed. Default: `-DQUESO_BUILD_TESTING=OFF`.
 ```console
 sudo apt-get install libboost-test-dev
 ```
 
-Install required Python modules.
-```console
-sudo pip3 install numpy scipy
-```
-Install QuESo :cheese: ([configure.sh](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)).
-```console
-sh configure.sh
-```
-To run QuESo make sure LD_LIBRARY_PATH and PYTHONPATH are pointing to your QuESo folders.
-```console
-export PYTHONPATH=/path/to/QuESo/
-```
-```console
-export LD_LIBRARY_PATH=/path/to/QuESo/libs/
-```
-## Installation (Windows)
-Install required packages.
-* [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install Desktop development with C++ workload using the Visual Studio Installer to acquire all the dependencies required to compile C++ projects.
-* [Download CMake](https://cmake.org/) <br> Please check this option during installation: **Add CMake to the system PATH for all users**.
-* [Download Python](https://www.python.org/downloads/) <br> You will need at least Python 3.8 (recommended 3.8/3.9/3.10). **Do not use 3.11**.
-* [Download Boost](https://www.boost.org/users/download/) (Boost is only required for the cpp test suite ([QUESO_BUILD_TESTING=ON](https://github.com/manuelmessmer/QuESo/tree/main/configure.sh)). If cpp tests are not built, Boost is not needed.) <br> Extract the zip folder on your machine. 
-
-   Build the `unit_test_framework` from the Boost library.
-   ```console
-   cd \path\to\boost\
-   ```
-
-   ```console
-   bootstrap.bat
-   b2 address-model=64 architecture=x86 --with-test link=shared --prefix=boost_install install
-   ```
-Install required Python modules.
+### Install required Python modules
 ```console
 pip install numpy scipy
 ```
-Install QuESo :cheese: ([configure.bat](https://github.com/manuelmessmer/QuESo/tree/main/configure.bat)).
+Install QuESo :cheese: 
 ```console
-configure.bat
-```        
+cmake --preset linux 
+cmake --build --preset linux --target install
+```
+To run QuESo, make sure the `PYTHONPATH` is pointing to your build or installation folder, which will contain the QuESoPythonModule, e.g.,
+```console
+export PYTHONPATH=/path/to/out/build_or_install/linux
+```
+## Installation (Windows)
+### Install required dependencies
+* [Download Visual Studio](https://visualstudio.microsoft.com/de/vs/community/) <br> Install Desktop development with C++ workload using the Visual Studio Installer to acquire all the dependencies required to compile C++ projects.
+* [Download CMake](https://cmake.org/) 
+* [Download Python](https://www.python.org/downloads/) 
+### Install optional dependencies 
+* Install Boost Test (Boost Test is only required for the cpp test suite: `-DQUESO_BUILD_TESTING=ON`. If cpp tests are not built, Boost Test is not needed.) 
+
+   Installation via VCPKG.
+   ```console
+   git clone https://github.com/Microsoft/vcpkg.git
+   cd vcpkg
+   .\bootstrap-vcpkg.bat
+   .\vcpkg install boost-test:x64-windows
+   ```
+   For CMake to find the installed package, set
+   ```console
+   -DBoost_ROOT=path/to/vcpkg/installed/x64-windows
+   ```
+### Install required Python modules
+```console
+pip install numpy scipy
+```
+Install QuESo :cheese:
+```console
+cmake --preset win
+cmake --build --preset win --target install
+```
+or       
+```console
+cmake --preset win -DQUESO_BUILD_TESTING=ON -DBoost_ROOT="path/to/vcpkg/installed/x64-windows"
+cmake --build --preset win --target install
+```
 
 Set paths.
 ```
-set PYTHONPATH=%PYTHONPATH%;C:/path/to/QuESo
-set PATH=%PATH%;C:/path/to/QuESo/libs
+set PYTHONPATH=%PYTHONPATH%;C:/path/to/out/build_or_install/
 ```
-If you want to run the the cpp tests, you also need to set the PATH to the compiled `unit_test_framework`.
+If you want to run the cpp tests, you also need to set the `PATH` to the compiled `unit_test_framework`.
 ```
-set PATH=%PATH%;C:/path/boost_1_81_0/boost_install/lib
+set PATH=%PATH%;C:/path/vcpkg/installed/x64-windows/bin
 ```
