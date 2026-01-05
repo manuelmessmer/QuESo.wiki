@@ -4,7 +4,7 @@ PyQuESo is a user-friendly interface that allows you to run QuESo directly from 
 
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
+from QuESoPythonModule.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoSettings.json")
@@ -27,7 +27,7 @@ if __name__ == "__main__":
 The `ModelInfo` (`queso::Dictionary` instance) can also be accessed directly in Python.
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
+from QuESoPythonModule.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoSettings.json")
@@ -50,7 +50,7 @@ There are two different methods to retrieve the computed integration points in P
 First, we will collect all integration points in one _global_ list.
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
+from QuESoPythonModule.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoSettings.json")
@@ -76,7 +76,7 @@ if __name__ == "__main__":
 The integration points can also be accessed at element level. 
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
+from QuESoPythonModule.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoSettings.json")
@@ -110,7 +110,7 @@ QuESo also supports boundary conditions, e.g. to facilitate the application of D
 
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
+from QuESoPythonModule.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoSettings.json")
@@ -151,7 +151,7 @@ If `grid_type : b_spline_grid`, the respective BSpline mesh can be obtained from
 
 ```python
 # Project imports
-from QuESo_PythonApplication.PyQuESo import PyQuESo
+from QuESoPythonModule.PyQuESo import PyQuESo
 
 def main():
     pyqueso = PyQuESo("QuESoSettings.json")
