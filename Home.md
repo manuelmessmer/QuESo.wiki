@@ -1,11 +1,25 @@
+# QuESo Wiki
 
+QuESo creates analysis-ready embedded finite-element models from STL triangle
+meshes. It classifies a regular background grid, computes volume quadrature for
+active cells, and clips boundary condition surfaces to the grid.
 
-**Welcome to the QuESo wiki :cheese:**
+## Start Here
 
-[00 - Installation](https://github.com/manuelmessmer/QuESo/wiki/00-%E2%80%90-Installation) <br>
-[01 - Background Grid](https://github.com/manuelmessmer/QuESo/wiki/01-%E2%80%90-Background-grid) <br>
-[02 - PyQuESo](https://github.com/manuelmessmer/QuESo/wiki/02-%E2%80%90-PyQuESo) <br>
-[03 - Settings](https://github.com/manuelmessmer/QuESo/wiki/03-%E2%80%90-Settings) <br>
-[04 - Model Info](https://github.com/manuelmessmer/QuESo/wiki/04-%E2%80%90-Model-Info) <br>
-[05 - Dictionary](https://github.com/manuelmessmer/QuESo/wiki/05-%E2%80%90-Dictionary) <br>
-[06 - Testing](https://github.com/manuelmessmer/QuESo/wiki/06-%E2%80%90-Testing) <br>
+| Page | Contents |
+| --- | --- |
+| [Installation](Installation) | Build QuESo and configure the Python import path. |
+| [Background Grid](Background-Grid) | Physical and parametric grid concepts. |
+| [Settings](Settings) | Configure components, quadrature, and conditions. |
+| [Python API](Python-API) | Create models and inspect generated data with `pyqueso`. |
+| [Kratos Interface](Kratos-Interface) | Run structural analyses with Kratos. |
+| [Component Info](Component-Info) | Inspect geometry, grid, quadrature, and timing results. |
+| [Dictionary](Dictionary) | Work with `pyqueso.Dictionary`. |
+| [Testing](Testing) | Run C++, Python, example, and Kratos tests. |
+
+## Examples
+
+- [Stanford bunny](https://github.com/manuelmessmer/QuESo/tree/main/examples/stanford_bunny): basic model creation.
+- [Steering knuckle](https://github.com/manuelmessmer/QuESo/tree/main/examples/steering_knuckle): larger embedded geometry.
+- [Kratos cantilever](https://github.com/manuelmessmer/QuESo/tree/main/examples/kratos_analysis/cantilever): single-component structural analysis.
+- [Coupled Kratos cantilever](https://github.com/manuelmessmer/QuESo/tree/main/examples/kratos_analysis/cantilever_coupled): weak coupling between two components.
